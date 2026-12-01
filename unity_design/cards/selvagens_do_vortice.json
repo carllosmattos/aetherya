@@ -1,0 +1,528 @@
+[
+  {
+    "id": "selvagens_do_vortice__filhote_do_vortice",
+    "nome": "Filhote do Vórtice",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Fera jovem nascida no olho da tempestade.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 95,
+    "defesa": 45,
+    "velocidade": 6,
+    "custo": 1,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 41
+  },
+  {
+    "id": "selvagens_do_vortice__cacador_de_fendas",
+    "nome": "Caçador de Fendas",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Predador que fareja rupturas temporais.",
+    "habilidade": "+50 ATQ se atacou criatura neste turno (após o ataque).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 110,
+    "defesa": 70,
+    "velocidade": 5,
+    "custo": 2,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 42
+  },
+  {
+    "id": "selvagens_do_vortice__tempestade_raivosa",
+    "nome": "Tempestade Raivosa",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Predador forjado no ciclone cronológico.",
+    "habilidade": "O primeiro ataque desta criatura neste turno causa o dobro de dano (não acumula com outro x2).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 320,
+    "defesa": 280,
+    "velocidade": 8,
+    "custo": 2,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 43
+  },
+  {
+    "id": "selvagens_do_vortice__cicatriz_predador",
+    "nome": "Cicatriz Predador",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Colosso que ruge através de fendas dimensionais.",
+    "habilidade": "Transbordo: o excesso de dano após destruir uma criatura vai aos Núcleos. Ao destruir criatura: +300 ATQ até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 1200,
+    "defesa": 1200,
+    "velocidade": 9,
+    "custo": 3,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 44
+  },
+  {
+    "id": "selvagens_do_vortice__caos_cicatrizado",
+    "nome": "Caos Cicatrizado",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Fera marcada por eras de caça.",
+    "habilidade": "Quando esta carta entra em campo, escolha 1 criatura aliada: restaure até 700 de DEF perdida (não ultrapassa a DEF máxima).",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: Transbordo. Ao destruir criatura: cure +300 DEF perdida."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 1100,
+    "defesa": 1400,
+    "velocidade": 7,
+    "custo": 4,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 45
+  },
+  {
+    "id": "selvagens_do_vortice__predador_tempestade",
+    "nome": "Predador Tempestade",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Ápice do vórtice; o trovão fora de época.",
+    "habilidade": "Ímpeto na Noite ou Eclipse. Ao atacar Núcleos: o defensor precisa de VEL maior ou igual à sua VEL +2 para interceptar.",
+    "evolucao": {
+      "categoria": "Modo Ancião",
+      "texto": "Modo Ancião. Custo: +2 Energia na Noite ou Eclipse. Ao evoluir: +250 ATQ, +250 DEF e Ímpeto neste turno (exige Noite/Eclipse e +2 Energia). Extra: interceptação exige VEL >= sua VEL +3; pode atacar 1 vez extra neste turno."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 1900,
+    "defesa": 2300,
+    "velocidade": 10,
+    "custo": 5,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 46
+  },
+  {
+    "id": "selvagens_do_vortice__rugido_curto",
+    "nome": "Rugido Curto",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Chamado que endurece a pele da alcateia.",
+    "habilidade": "Escolha 1 criatura aliada: ela ganha 100 de Escudo por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 47
+  },
+  {
+    "id": "selvagens_do_vortice__marca_da_caca",
+    "nome": "Marca da Caça",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Instinto compartilhado entre feras.",
+    "habilidade": "Até o fim do turno, todas as suas criaturas ganham +50 ATQ.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 48
+  },
+  {
+    "id": "selvagens_do_vortice__garra_fossilizada",
+    "nome": "Garra Fossilizada",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Totem de fúria primitiva.",
+    "habilidade": "Aumenta o ataque de aliados (+200). Se fase Noite: +1 VEL a todas até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 49
+  },
+  {
+    "id": "selvagens_do_vortice__salto_do_vortice",
+    "nome": "Salto do Vórtice",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Resposta",
+    "lore": "A fera some e reaparece no instante do golpe.",
+    "habilidade": "Resposta: Interrompe 1 ataque a uma sua criatura. Essa criatura ganha +200 ATQ até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 50
+  },
+  {
+    "id": "selvagens_do_vortice__furia_da_alcateia",
+    "nome": "Fúria da Alcateia",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Explosão selvagem de energia do vórtice.",
+    "habilidade": "+500 ATQ a todas as suas criaturas até fim do turno. Elas ganham Transbordo neste turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 51
+  },
+  {
+    "id": "selvagens_do_vortice__tempestade_indomavel",
+    "nome": "Tempestade Indomável",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Ciclone que despedaça resistência.",
+    "habilidade": "Até o fim do turno, todas as criaturas inimigas perdem 1000 DEF. Criaturas suas invocadas por habilidade neste turno têm Ímpeto.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 52
+  },
+  {
+    "id": "selvagens_do_vortice__chamado_alfa",
+    "nome": "Chamado Alfa",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "O alfa convoca a matilha do Relicário.",
+    "habilidade": "Invoca 1 criatura deste baralho do Relicário pagando 2 Energia a menos (mín. 1). Ela tem Ímpeto.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 53
+  },
+  {
+    "id": "selvagens_do_vortice__totem_do_ciclone",
+    "nome": "Totem do Ciclone",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Talismã bruto de raios temporais.",
+    "habilidade": "Enquanto este Artefato estiver em campo, todas as suas criaturas têm +50 ATQ.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 54
+  },
+  {
+    "id": "selvagens_do_vortice__garra_alfa",
+    "nome": "Garra Alfa",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Garra fossilizada de uma fera alfa.",
+    "habilidade": "Uma vez por turno: 1 criatura sua ganha Transbordo neste turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 55
+  },
+  {
+    "id": "selvagens_do_vortice__olho_do_vortice",
+    "nome": "Olho do Vórtice",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Centro do ciclone em forma de relíquia.",
+    "habilidade": "Criaturas suas com VEL >= 8 não podem ser alvo de Feitiços Normais inimigos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 56
+  },
+  {
+    "id": "selvagens_do_vortice__raiva_encarnada",
+    "nome": "Raiva Encarnada",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Artefato",
+    "classe": "Lendária",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Fúria solidificada das eras selvagens.",
+    "habilidade": "No início da Batalha: todas as suas criaturas +300 ATQ até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 57
+  },
+  {
+    "id": "selvagens_do_vortice__pele_de_tempestade",
+    "nome": "Pele de Tempestade",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Manto que troveja ao ser atingido.",
+    "habilidade": "Quando uma sua criatura sofre dano de combate: Escudo 400 nessa criatura por 2 turnos (1x por turno).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 58
+  },
+  {
+    "id": "selvagens_do_vortice__presa_fantasma",
+    "nome": "Presa Fantasma",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Caçador semi-incorpóreo do vórtice.",
+    "habilidade": "Pode atacar Núcleos mesmo se houver criaturas inimigas; interceptação ainda se aplica.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 280,
+    "defesa": 200,
+    "velocidade": 7,
+    "custo": 3,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 59
+  },
+  {
+    "id": "selvagens_do_vortice__uivo_do_vortice",
+    "nome": "Uivo do Vórtice",
+    "baralho": "Selvagens do Vórtice",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Uivo que sincroniza a matilha na escuridão.",
+    "habilidade": "Aumenta o ataque de aliados (+50 até fim do turno). Se fase Noite: Escudo 100 em todas as suas criaturas por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Tempestade Violeta",
+      "corBorda": "#2C1B3D",
+      "corFundoStats": "#C9B8D4"
+    },
+    "catalogIndex": 60
+  }
+]

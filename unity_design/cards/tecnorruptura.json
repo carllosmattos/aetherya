@@ -1,0 +1,534 @@
+[
+  {
+    "id": "tecnorruptura__drone_de_circuito",
+    "nome": "Drone de Circuito",
+    "baralho": "Tecnorruptura",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Unidade leve de reconhecimento cronológico.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 90,
+    "defesa": 50,
+    "velocidade": 5,
+    "custo": 1,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 21
+  },
+  {
+    "id": "tecnorruptura__automato_de_engrenagem",
+    "nome": "Autômato de Engrenagem",
+    "baralho": "Tecnorruptura",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Construto de engrenagens arcanas e IA rudimentar.",
+    "habilidade": "Quando esta carta entra em campo, cure 1 criatura aliada em +100 DEF perdida.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 100,
+    "defesa": 80,
+    "velocidade": 4,
+    "custo": 1,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 22
+  },
+  {
+    "id": "tecnorruptura__unidade_quantica",
+    "nome": "Unidade Quântica",
+    "baralho": "Tecnorruptura",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Calcula linhas temporais antes de cada golpe.",
+    "habilidade": "Ao atacar, escolha 1 criatura inimiga: ela perde 200 DEF até o fim do turno.",
+    "evolucao": {
+      "categoria": "Modo Ancião",
+      "texto": "Modo Ancião. Custo: +2 Energia na Noite ou Eclipse. Ao evoluir: +250 ATQ, +250 DEF e Ímpeto neste turno (exige Noite/Eclipse e +2 Energia). Extra: ao atacar, a criatura alvo perde 300 DEF (em vez de 200)."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 350,
+    "defesa": 180,
+    "velocidade": 7,
+    "custo": 3,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 23
+  },
+  {
+    "id": "tecnorruptura__ia_fragmentada",
+    "nome": "IA Fragmentada",
+    "baralho": "Tecnorruptura",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Processa mil futuros por segundo.",
+    "habilidade": "Ímpeto se a fase for Manhã. Quando entra em campo, escolha 1 criatura aliada: restaure até 700 de DEF perdida (não ultrapassa a DEF máxima).",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 1000,
+    "defesa": 750,
+    "velocidade": 8,
+    "custo": 4,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 24
+  },
+  {
+    "id": "tecnorruptura__colosso_de_nucleo",
+    "nome": "Colosso de Núcleo",
+    "baralho": "Tecnorruptura",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Chassis alimentado por núcleos instáveis.",
+    "habilidade": "Quando esta criatura entra em campo, ela ganha 700 de Escudo por 2 turnos.",
+    "evolucao": {
+      "categoria": "Modo Ancião",
+      "texto": "Modo Ancião. Custo: +2 Energia na Noite ou Eclipse. Ao evoluir: +250 ATQ, +250 DEF e Ímpeto neste turno (exige Noite/Eclipse e +2 Energia). Extra: Escudo ao entrar sobe para 1000; Transbordo neste turno."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 1200,
+    "defesa": 1250,
+    "velocidade": 6,
+    "custo": 4,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 25
+  },
+  {
+    "id": "tecnorruptura__protocolo_sobrecarga",
+    "nome": "Protocolo Sobrecarga",
+    "baralho": "Tecnorruptura",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "IA soberana da Tecnorruptura.",
+    "habilidade": "Quando esta carta entra em campo, todas as criaturas inimigas perdem 500 DEF até o fim do turno. Transbordo.",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: no início da Batalha, todas as criaturas inimigas perdem 300 DEF até o fim do turno."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": 2000,
+    "defesa": 1800,
+    "velocidade": 9,
+    "custo": 5,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 26
+  },
+  {
+    "id": "tecnorruptura__faisca_de_chip",
+    "nome": "Faísca de Chip",
+    "baralho": "Tecnorruptura",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Sobrecarga leve no circuito adversário.",
+    "habilidade": "Até o fim do turno, todas as criaturas inimigas perdem 50 DEF.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 27
+  },
+  {
+    "id": "tecnorruptura__patch_de_escudo",
+    "nome": "Patch de Escudo",
+    "baralho": "Tecnorruptura",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Firmware de proteção emergencial.",
+    "habilidade": "Escolha 1 criatura aliada: ela ganha 100 de Escudo por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 28
+  },
+  {
+    "id": "tecnorruptura__hack_de_linha",
+    "nome": "Hack de Linha",
+    "baralho": "Tecnorruptura",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Algoritmo que força uma invocação auxiliar.",
+    "habilidade": "Invoca 1 criatura da mão pagando o custo dela (conta como a invocação do turno).",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 29
+  },
+  {
+    "id": "tecnorruptura__firewall_cronologico",
+    "nome": "Firewall Cronológico",
+    "baralho": "Tecnorruptura",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Resposta",
+    "lore": "Barreira de pacotes temporais.",
+    "habilidade": "Resposta: Interrompe 1 Feitiço Normal. Escudo 300 nos seus Núcleos até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 30
+  },
+  {
+    "id": "tecnorruptura__loop_de_engrenagem",
+    "nome": "Loop de Engrenagem",
+    "baralho": "Tecnorruptura",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Reinicia o estado de combate local.",
+    "habilidade": "Destrua 1 Artefato inimigo. Suas criaturas ganham +500 ATQ até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 31
+  },
+  {
+    "id": "tecnorruptura__nucleo_critico",
+    "nome": "Núcleo Crítico",
+    "baralho": "Tecnorruptura",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Protocolo de emergência total.",
+    "habilidade": "Escolha 1 criatura inimiga: ela perde 1000 DEF. Se ela for destruída neste turno por combate, compre 2 cartas.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 32
+  },
+  {
+    "id": "tecnorruptura__reinicio_quantico",
+    "nome": "Reinício Quântico",
+    "baralho": "Tecnorruptura",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Tarde",
+    "timing": "Resposta",
+    "lore": "Rollback forçado da linha do tempo local.",
+    "habilidade": "Resposta: Interrompe 1 invocação de criatura. O oponente perde 200 Núcleos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 33
+  },
+  {
+    "id": "tecnorruptura__chip_sincronizador",
+    "nome": "Chip Sincronizador",
+    "baralho": "Tecnorruptura",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Alinha relíquias e máquinas.",
+    "habilidade": "Aliados +50 ATQ enquanto estiver em campo.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 34
+  },
+  {
+    "id": "tecnorruptura__engrenagem_perpetua",
+    "nome": "Engrenagem Perpétua",
+    "baralho": "Tecnorruptura",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Vibra em frequência anômala.",
+    "habilidade": "Uma vez por turno: +200 ATQ a 1 criatura até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 35
+  },
+  {
+    "id": "tecnorruptura__matriz_de_circuito",
+    "nome": "Matriz de Circuito",
+    "baralho": "Tecnorruptura",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Rede temporal compartilhada.",
+    "habilidade": "Feitiços Resposta seus custam 1 Energia de Resposta a menos (mín. 0).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 36
+  },
+  {
+    "id": "tecnorruptura__fragmento_ia",
+    "nome": "Fragmento IA",
+    "baralho": "Tecnorruptura",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Núcleo que desafia o envelhecimento.",
+    "habilidade": "Uma vez por turno: o próximo ataque de 1 criatura sua é duplicado (não acumula com outro x2).",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 37
+  },
+  {
+    "id": "tecnorruptura__nucleo_sobrecarregado",
+    "nome": "Núcleo Sobrecarregado",
+    "baralho": "Tecnorruptura",
+    "tipo": "Artefato",
+    "classe": "Lendária",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Reator no limite da ruptura.",
+    "habilidade": "No início do seu turno: restaure até 300 de DEF perdida em todas as suas criaturas ou cause 200 de dano aos Núcleos inimigos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 38
+  },
+  {
+    "id": "tecnorruptura__catalisador_chip",
+    "nome": "Catalisador Chip",
+    "baralho": "Tecnorruptura",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Acelera reações além do limite natural.",
+    "habilidade": "Versão Cibernética neste baralho custa 1 Energia a menos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 39
+  },
+  {
+    "id": "tecnorruptura__drone_espelho",
+    "nome": "Drone Espelho",
+    "baralho": "Tecnorruptura",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Cópia tática projetada em holograma cronológico.",
+    "habilidade": "Quando esta criatura é escolhida como alvo de um ataque, ganhe Escudo 300 por 2 turnos.",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: Ao ser alvo: Escudo 500 (em vez de 300) e cause 100 ao atacante."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 250,
+    "defesa": 400,
+    "velocidade": 6,
+    "custo": 2,
+    "ui": {
+      "paleta": "Circuito Âmbar",
+      "corBorda": "#2A2420",
+      "corFundoStats": "#E8C48A"
+    },
+    "catalogIndex": 40
+  }
+]

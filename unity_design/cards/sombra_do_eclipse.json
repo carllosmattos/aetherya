@@ -1,0 +1,531 @@
+[
+  {
+    "id": "sombra_do_eclipse__vulto_errante",
+    "nome": "Vulto Errante",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Sombra que surge quando o tempo escurece.",
+    "habilidade": "Nenhuma.",
+    "evolucao": {
+      "categoria": "Modo Ancião",
+      "texto": "Modo Ancião. Custo: +2 Energia na Noite ou Eclipse. Ao evoluir: +250 ATQ, +250 DEF e Ímpeto neste turno (exige Noite/Eclipse e +2 Energia). Extra: ao entrar, escolha 1 criatura inimiga; ela perde 200 DEF; ganha Ímpeto."
+    },
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 65,
+    "defesa": 70,
+    "velocidade": 4,
+    "custo": 1,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 81
+  },
+  {
+    "id": "sombra_do_eclipse__espectro_do_suspiro",
+    "nome": "Espectro do Suspiro",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Nascido no instante em que o sol se apaga.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": 90,
+    "defesa": 80,
+    "velocidade": 4,
+    "custo": 1,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 82
+  },
+  {
+    "id": "sombra_do_eclipse__sombra_furtiva",
+    "nome": "Sombra Furtiva",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Vulto que enfraquece o que toca.",
+    "habilidade": "Quando esta carta entra em campo, escolha 1 criatura inimiga: ela perde 50 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 95,
+    "defesa": 85,
+    "velocidade": 5,
+    "custo": 1,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 83
+  },
+  {
+    "id": "sombra_do_eclipse__vulto_lunar",
+    "nome": "Vulto Lunar",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Alimenta-se do medo na penumbra.",
+    "habilidade": "Quando esta criatura entra em campo, ela ganha 300 de Escudo por 2 turnos.",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: Escudo ao entrar sobe para 500; +2 VEL."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 220,
+    "defesa": 550,
+    "velocidade": 4,
+    "custo": 3,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 84
+  },
+  {
+    "id": "sombra_do_eclipse__abismo_andarilho",
+    "nome": "Abismo Andarilho",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Espectro das fendas de sombra.",
+    "habilidade": "Quando esta criatura ataca, a criatura alvo perde 500 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 800,
+    "defesa": 850,
+    "velocidade": 6,
+    "custo": 4,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 85
+  },
+  {
+    "id": "sombra_do_eclipse__sombras_do_abismo",
+    "nome": "Sombras do Abismo",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Manifestação extrema do Eclipse.",
+    "habilidade": "No Eclipse, o primeiro ataque desta criatura causa o dobro de dano.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 1200,
+    "defesa": 750,
+    "velocidade": 9,
+    "custo": 4,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 86
+  },
+  {
+    "id": "sombra_do_eclipse__senhor_do_eclipse",
+    "nome": "Senhor do Eclipse",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Soberano das horas sem sol.",
+    "habilidade": "Ímpeto se a fase for Eclipse. As habilidades desta criatura não podem ser Interrompidas. Quando destrói uma criatura em combate, O oponente perde 100 Núcleos.",
+    "evolucao": {
+      "categoria": "Modo Ancião",
+      "texto": "Modo Ancião. Custo: +2 Energia na Noite ou Eclipse. Ao evoluir: +250 ATQ, +250 DEF e Ímpeto neste turno (exige Noite/Eclipse e +2 Energia). Extra: Ao destruir criatura: oponente perde 200 Núcleos (em vez de 100)."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": 2100,
+    "defesa": 1900,
+    "velocidade": 8,
+    "custo": 5,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 87
+  },
+  {
+    "id": "sombra_do_eclipse__sussurro_fraco",
+    "nome": "Sussurro Fraco",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Voz do abismo em tom baixo.",
+    "habilidade": "Até o fim do turno, todas as suas criaturas ganham +50 ATQ.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 88
+  },
+  {
+    "id": "sombra_do_eclipse__veu_noturno",
+    "nome": "Véu Noturno",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Trevas que ocultam o próximo passo.",
+    "habilidade": "Invoca 1 criatura da mão com custo <= 2 (paga o custo; conta como invocação).",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 89
+  },
+  {
+    "id": "sombra_do_eclipse__dreno_penumbral",
+    "nome": "Dreno Penumbral",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Expõe fraquezas do oponente.",
+    "habilidade": "Até o fim do turno, todas as criaturas inimigas perdem 200 DEF.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 90
+  },
+  {
+    "id": "sombra_do_eclipse__contra_sombra",
+    "nome": "Contra-Sombra",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Resposta",
+    "lore": "A treva engole o golpe.",
+    "habilidade": "Resposta: Interrompe 1 ataque. Se a fase for Noite ou Eclipse, o atacante perde 100 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 91
+  },
+  {
+    "id": "sombra_do_eclipse__ritual_do_eclipse",
+    "nome": "Ritual do Eclipse",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Convoca o poder das profundezas.",
+    "habilidade": "Avança a fase do campo em +1. Suas criaturas de afinidade Eclipse ganham +300 ATQ até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 92
+  },
+  {
+    "id": "sombra_do_eclipse__ultimo_veu",
+    "nome": "Último Véu",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Noite",
+    "timing": "Resposta",
+    "lore": "O abismo fecha-se sobre a magia inimiga.",
+    "habilidade": "Resposta: Interrompe 1 Feitiço. Compre 1 carta. Se Eclipse: o oponente descarta 1 carta da mão (escolha dele).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 93
+  },
+  {
+    "id": "sombra_do_eclipse__coracao_menor",
+    "nome": "Coração Menor",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Amuleto dos vultos.",
+    "habilidade": "Uma vez por turno: escolha 1 criatura inimiga; ela perde 50 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 94
+  },
+  {
+    "id": "sombra_do_eclipse__espelho_negro",
+    "nome": "Espelho Negro",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Reflete o que foi perdido na penumbra.",
+    "habilidade": "Aliados +200 ATQ durante Eclipse.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 95
+  },
+  {
+    "id": "sombra_do_eclipse__manto_de_penumbra",
+    "nome": "Manto de Penumbra",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Véu que some com a luz.",
+    "habilidade": "Criaturas suas de afinidade Eclipse têm +1 VEL.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 96
+  },
+  {
+    "id": "sombra_do_eclipse__amuleto_do_vulto",
+    "nome": "Amuleto do Vulto",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Dobra o poder nas horas escuras.",
+    "habilidade": "Uma vez por turno: Escudo 700 em 1 criatura por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 97
+  },
+  {
+    "id": "sombra_do_eclipse__abismo_lunar",
+    "nome": "Abismo Lunar",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Artefato",
+    "classe": "Lendária",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Foco da noite eterna.",
+    "habilidade": "Uma vez por turno: o próximo ataque de 1 criatura sua é duplicado. No Eclipse: esse ataque também tem Transbordo.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 98
+  },
+  {
+    "id": "sombra_do_eclipse__suspiro_final",
+    "nome": "Suspiro Final",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Drena vitalidade no instante crítico.",
+    "habilidade": "Cause 500 de dano a 1 criatura inimiga (Escudo -> DEF). Se destruí-la, ganhe Escudo 300 nos Núcleos por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 99
+  },
+  {
+    "id": "sombra_do_eclipse__filha_da_penumbra",
+    "nome": "Filha da Penumbra",
+    "baralho": "Sombra do Eclipse",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Assassina das horas sem testemunha.",
+    "habilidade": "Ímpeto se invocada durante Noite. Ao atacar criatura: o alvo perde 100 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 310,
+    "defesa": 240,
+    "velocidade": 7,
+    "custo": 3,
+    "ui": {
+      "paleta": "Penumbra",
+      "corBorda": "#1A1024",
+      "corFundoStats": "#6B5A78"
+    },
+    "catalogIndex": 100
+  }
+]

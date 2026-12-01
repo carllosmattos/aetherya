@@ -1,0 +1,2112 @@
+[
+  {
+    "id": "fragmentos_do_tempo__andarilho_das_horas",
+    "nome": "Andarilho das Horas",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Viajante sem facção que cruza fendas menores.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 75,
+    "defesa": 60,
+    "velocidade": 3,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 121
+  },
+  {
+    "id": "fragmentos_do_tempo__poeira_temporal",
+    "nome": "Poeira Temporal",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Nuvem consciente de segundos perdidos.",
+    "habilidade": "Quando esta carta entra em campo, cause 40 de dano a 1 criatura inimiga (Escudo -> DEF).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 70,
+    "defesa": 50,
+    "velocidade": 4,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 122
+  },
+  {
+    "id": "fragmentos_do_tempo__larva_de_ampulheta",
+    "nome": "Larva de Ampulheta",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Parasita que nasce na areia do tempo.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 85,
+    "defesa": 55,
+    "velocidade": 2,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 123
+  },
+  {
+    "id": "fragmentos_do_tempo__eco_orfao",
+    "nome": "Eco Órfão",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Fragmento sem memória de origem.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 65,
+    "defesa": 70,
+    "velocidade": 3,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 124
+  },
+  {
+    "id": "fragmentos_do_tempo__mensageiro_neutro",
+    "nome": "Mensageiro Neutro",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Correio entre eras sem jurar lealdade.",
+    "habilidade": "Quando esta carta entra em campo, compre 1 carta, depois descarte 1.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 90,
+    "defesa": 70,
+    "velocidade": 5,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 125
+  },
+  {
+    "id": "fragmentos_do_tempo__guarda_de_estrada",
+    "nome": "Guarda de Estrada",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Sentinela de rotas cronológicas públicas.",
+    "habilidade": "Quando esta criatura entra em campo, ela ganha 100 de Escudo por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 120,
+    "defesa": 150,
+    "velocidade": 4,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 126
+  },
+  {
+    "id": "fragmentos_do_tempo__sombra_alugada",
+    "nome": "Sombra Alugada",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Mercenária sem casa temporal.",
+    "habilidade": "+50 ATQ até fim do turno se atacou criatura.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 140,
+    "defesa": 100,
+    "velocidade": 5,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 127
+  },
+  {
+    "id": "fragmentos_do_tempo__cristal_andante",
+    "nome": "Cristal Andante",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Mineral que aprendeu a caminhar.",
+    "habilidade": "Quando esta carta entra em campo, Escudo 100 em si por 2 turnos.",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: +100 DEF permanente."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 110,
+    "defesa": 180,
+    "velocidade": 3,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 128
+  },
+  {
+    "id": "fragmentos_do_tempo__fagulha_errante",
+    "nome": "Fagulha Errante",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Brasa solta de um forno de eras.",
+    "habilidade": "Quando esta carta entra em campo, escolha 1 criatura inimiga: ela perde 50 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 100,
+    "defesa": 80,
+    "velocidade": 4,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 129
+  },
+  {
+    "id": "fragmentos_do_tempo__piloto_de_fenda",
+    "nome": "Piloto de Fenda",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Guia freelance entre linhas do tempo.",
+    "habilidade": "Pode interceptar com VEL tratada como +1.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 130,
+    "defesa": 90,
+    "velocidade": 6,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 130
+  },
+  {
+    "id": "fragmentos_do_tempo__carcaca_de_relogio",
+    "nome": "Carcaça de Relógio",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Casco vazio ainda fazendo tique-taque.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 95,
+    "defesa": 140,
+    "velocidade": 2,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 131
+  },
+  {
+    "id": "fragmentos_do_tempo__nevoa_de_segundo",
+    "nome": "Névoa de Segundo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Névoa que atrasa um instante.",
+    "habilidade": "Quando esta criatura é escolhida como alvo de um ataque, o atacante perde 1 VEL até o fim do turno (mín. 1).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 80,
+    "defesa": 120,
+    "velocidade": 4,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 132
+  },
+  {
+    "id": "fragmentos_do_tempo__aprendiz_sem_ordem",
+    "nome": "Aprendiz Sem Ordem",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Estudante que não jurou a Aurora.",
+    "habilidade": "Quando esta carta entra em campo, cure +100 DEF perdida em 1 aliada.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 100,
+    "defesa": 110,
+    "velocidade": 3,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 133
+  },
+  {
+    "id": "fragmentos_do_tempo__sucata_viva",
+    "nome": "Sucata Viva",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Restos mecânicos sem protocolo.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 150,
+    "defesa": 80,
+    "velocidade": 5,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 134
+  },
+  {
+    "id": "fragmentos_do_tempo__ossos_do_vacuo",
+    "nome": "Ossos do Vácuo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Esqueleto formado no intervalo entre horas.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 160,
+    "defesa": 70,
+    "velocidade": 4,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 135
+  },
+  {
+    "id": "fragmentos_do_tempo__testemunha_muda",
+    "nome": "Testemunha Muda",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Vê tudo e não fala a nenhuma facção.",
+    "habilidade": "Uma vez por turno: olhe a carta do topo do Espólio inimigo.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 70,
+    "defesa": 100,
+    "velocidade": 3,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 136
+  },
+  {
+    "id": "fragmentos_do_tempo__mercenario_do_fluxo",
+    "nome": "Mercenário do Fluxo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Lâmina contratada por quem paga em segundos.",
+    "habilidade": "Ímpeto: pode atacar no turno em que entra em campo. Quando entra em campo, cause 100 de dano a 1 criatura inimiga (Escudo -> DEF).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 280,
+    "defesa": 200,
+    "velocidade": 6,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 137
+  },
+  {
+    "id": "fragmentos_do_tempo__mediadora_de_eras",
+    "nome": "Mediadora de Eras",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Negocia trechos de linha temporal.",
+    "habilidade": "Quando esta carta entra em campo, avance ou atrase a fase em 1.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 250,
+    "defesa": 300,
+    "velocidade": 5,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 138
+  },
+  {
+    "id": "fragmentos_do_tempo__ladrao_de_segundos",
+    "nome": "Ladrão de Segundos",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Rouba instante do oponente.",
+    "habilidade": "Quando esta criatura ataca, oponente descarta 1 carta (escolha dele) se tiver 5+ na mão.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 320,
+    "defesa": 220,
+    "velocidade": 7,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 139
+  },
+  {
+    "id": "fragmentos_do_tempo__ancora_humana",
+    "nome": "Âncora Humana",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Corpo usado para fixar uma fenda.",
+    "habilidade": "Não pode atacar. Enquanto em campo: suas outras criaturas +100 DEF.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 50,
+    "defesa": 800,
+    "velocidade": 1,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 140
+  },
+  {
+    "id": "fragmentos_do_tempo__duelista_sem_brasao",
+    "nome": "Duelista Sem Brasão",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Aceita qualquer arena temporal.",
+    "habilidade": "O primeiro ataque desta criatura neste turno causa o dobro de dano (não acumula com outro x2).",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: Transbordo nesse ataque."
+    },
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 350,
+    "defesa": 280,
+    "velocidade": 6,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 141
+  },
+  {
+    "id": "fragmentos_do_tempo__sincronista",
+    "nome": "Sincronista",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Alinha aliados ao pulso médio do campo.",
+    "habilidade": "Quando esta carta entra em campo, +100 ATQ a todas as suas criaturas até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 300,
+    "defesa": 250,
+    "velocidade": 5,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 142
+  },
+  {
+    "id": "fragmentos_do_tempo__cacador_de_reliquias",
+    "nome": "Caçador de Relíquias",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Busca artefatos em qualquer lore.",
+    "habilidade": "Quando esta criatura destrói uma criatura em combate, devolva 1 Artefato seu do Relicário à mão.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 340,
+    "defesa": 260,
+    "velocidade": 6,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 143
+  },
+  {
+    "id": "fragmentos_do_tempo__vigia_do_eclipse_livre",
+    "nome": "Vigia do Eclipse Livre",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Não serve à Sombra; observa o fenômeno.",
+    "habilidade": "Quando esta criatura entra em campo, ela ganha 300 de Escudo por 2 turnos.",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: Escudo 500."
+    },
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 280,
+    "defesa": 450,
+    "velocidade": 4,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 144
+  },
+  {
+    "id": "fragmentos_do_tempo__corte_fio",
+    "nome": "Corte-Fio",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Especialista em cortar laços de magia.",
+    "habilidade": "Quando esta criatura ataca uma criatura, o alvo perde 200 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 360,
+    "defesa": 240,
+    "velocidade": 7,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 145
+  },
+  {
+    "id": "fragmentos_do_tempo__reforco_contratado",
+    "nome": "Reforço Contratado",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Tropa paga por energia pura.",
+    "habilidade": "Ímpeto se você controla um Artefato.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 400,
+    "defesa": 300,
+    "velocidade": 6,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 146
+  },
+  {
+    "id": "fragmentos_do_tempo__silenciador",
+    "nome": "Silenciador",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Cala um efeito por um turno.",
+    "habilidade": "Quando esta criatura entra em campo, escolha 1 criatura inimiga: até o fim do turno, ela não pode usar habilidades ativadas.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 290,
+    "defesa": 320,
+    "velocidade": 5,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 147
+  },
+  {
+    "id": "fragmentos_do_tempo__espelho_errante",
+    "nome": "Espelho Errante",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Copia a postura, não a lealdade.",
+    "habilidade": "Quando esta criatura é escolhida como alvo de um ataque, Escudo 300 por 2 turnos.",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: Cause 100 ao atacante."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 260,
+    "defesa": 400,
+    "velocidade": 5,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 148
+  },
+  {
+    "id": "fragmentos_do_tempo__tita_sem_nome",
+    "nome": "Titã Sem Nome",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Colosso que esqueceu a que guerra pertencia.",
+    "habilidade": "Transbordo: o excesso de dano após destruir uma criatura vai aos Núcleos. Quando entra em campo, Escudo 500 por 2 turnos.",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: +200 ATQ permanente."
+    },
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 900,
+    "defesa": 1100,
+    "velocidade": 5,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 149
+  },
+  {
+    "id": "fragmentos_do_tempo__arquiteto_de_fendas",
+    "nome": "Arquiteto de Fendas",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Abre atalhos entre turnos.",
+    "habilidade": "Uma vez por turno: pague 1 Energia e avance a fase em 1.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 750,
+    "defesa": 900,
+    "velocidade": 6,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 150
+  },
+  {
+    "id": "fragmentos_do_tempo__ceifador_independente",
+    "nome": "Ceifador Independente",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Colhe vidas sem manifesto.",
+    "habilidade": "Quando esta criatura destrói uma criatura em combate, cure 200 Núcleos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 1000,
+    "defesa": 800,
+    "velocidade": 8,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 151
+  },
+  {
+    "id": "fragmentos_do_tempo__nucleo_errante",
+    "nome": "Núcleo Errante",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Fragmento de Núcleo do Tempo animado.",
+    "habilidade": "Ímpeto no Eclipse. Quando entra em campo, cause 300 às Núcleos inimigas.",
+    "evolucao": {
+      "categoria": "Modo Ancião",
+      "texto": "Modo Ancião. Custo: +2 Energia na Noite ou Eclipse. Ao evoluir: +250 ATQ, +250 DEF e Ímpeto neste turno (exige Noite/Eclipse e +2 Energia). Extra: Transbordo permanente."
+    },
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 850,
+    "defesa": 1000,
+    "velocidade": 7,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 152
+  },
+  {
+    "id": "fragmentos_do_tempo__baluarte_contratado",
+    "nome": "Baluarte Contratado",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Muralha móvel alugada.",
+    "habilidade": "Quando esta carta entra em campo, todas as suas criaturas Escudo 400 por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 600,
+    "defesa": 1400,
+    "velocidade": 3,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 153
+  },
+  {
+    "id": "fragmentos_do_tempo__tempestade_sem_dono",
+    "nome": "Tempestade Sem Dono",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Ciclone que não jura ao Vórtice.",
+    "habilidade": "Transbordo: o excesso de dano após destruir uma criatura vai aos Núcleos. Ao atacar: todas as criaturas inimigas perdem 300 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 1100,
+    "defesa": 900,
+    "velocidade": 8,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 154
+  },
+  {
+    "id": "fragmentos_do_tempo__bibliotecaria_cinza",
+    "nome": "Bibliotecária Cinza",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Guarda livros que nenhuma facção reivindica.",
+    "habilidade": "Uma vez por turno: compre 1 carta se controla outra Fragmentos do Tempo.",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: Compre 2."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 700,
+    "defesa": 950,
+    "velocidade": 5,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 155
+  },
+  {
+    "id": "fragmentos_do_tempo__avatar_do_intervalo",
+    "nome": "Avatar do Intervalo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Forma viva do espaço entre fases.",
+    "habilidade": "Enquanto em campo: Feitiços Resposta seus custam 1 a menos (mín. 0).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 800,
+    "defesa": 850,
+    "velocidade": 6,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 156
+  },
+  {
+    "id": "fragmentos_do_tempo__o_sem_faccao",
+    "nome": "O Sem-Facção",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Lenda de quem recusou todos os juramentos.",
+    "habilidade": "Ímpeto: pode atacar no turno em que entra em campo. Quando entra em campo, escolha: compre 2 cartas ou cause 400 de dano a 1 criatura.",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: Transbordo."
+    },
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 1800,
+    "defesa": 1700,
+    "velocidade": 8,
+    "custo": 5,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 157
+  },
+  {
+    "id": "fragmentos_do_tempo__cronos_mercante",
+    "nome": "Cronos Mercante",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Vende tempo a quem puder pagar.",
+    "habilidade": "Uma vez por turno (Principal): pague 2 Energia; avance a fase em 1 e 1 criatura aliada ganha +500 ATQ até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": 1600,
+    "defesa": 1800,
+    "velocidade": 7,
+    "custo": 5,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 158
+  },
+  {
+    "id": "fragmentos_do_tempo__a_ultima_testemunha",
+    "nome": "A Última Testemunha",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Viu o fim de todas as lores e não escolheu lado.",
+    "habilidade": "Quando esta criatura destrói uma criatura em combate, oponente perde 100 Núcleos. Escudo 500 ao entrar por 2 turnos.",
+    "evolucao": {
+      "categoria": "Modo Ancião",
+      "texto": "Modo Ancião. Custo: +2 Energia na Noite ou Eclipse. Ao evoluir: +250 ATQ, +250 DEF e Ímpeto neste turno (exige Noite/Eclipse e +2 Energia). Extra: +1 ataque extra neste turno."
+    },
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 1900,
+    "defesa": 2000,
+    "velocidade": 9,
+    "custo": 5,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 159
+  },
+  {
+    "id": "fragmentos_do_tempo__filho_do_relicario",
+    "nome": "Filho do Relicário",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Nasceu do cemitério coletivo do tempo.",
+    "habilidade": "Ímpeto: pode atacar no turno em que entra em campo. Quando entra em campo, invoque 1 criatura Comum do seu Relicário sem custo (sem atacar neste turno).",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: A invocada ganha Ímpeto."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 2000,
+    "defesa": 1900,
+    "velocidade": 8,
+    "custo": 5,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 160
+  },
+  {
+    "id": "fragmentos_do_tempo__ampulheta_comum",
+    "nome": "Ampulheta Comum",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Areia neutra de qualquer era.",
+    "habilidade": "Enquanto este Artefato estiver em campo, todas as suas criaturas têm +50 ATQ.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 161
+  },
+  {
+    "id": "fragmentos_do_tempo__prego_de_eon",
+    "nome": "Prego de Éon",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Fixa uma criatura no presente.",
+    "habilidade": "1 criatura sua escolhida +100 DEF enquanto este Artefato existir.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 162
+  },
+  {
+    "id": "fragmentos_do_tempo__lente_de_segundos",
+    "nome": "Lente de Segundos",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Mostra o próximo instante.",
+    "habilidade": "No início do seu turno: olhe o topo do seu Espólio; pode colocá-lo no fundo.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 163
+  },
+  {
+    "id": "fragmentos_do_tempo__braceletes_de_fluxo",
+    "nome": "Braceletes de Fluxo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Estabiliza pulso temporal.",
+    "habilidade": "No fim do seu turno: cure +50 DEF perdida em 1 aliada.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 164
+  },
+  {
+    "id": "fragmentos_do_tempo__corda_de_horas",
+    "nome": "Corda de Horas",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Amarra aliados ao mesmo ritmo.",
+    "habilidade": "Enquanto este Artefato estiver em campo, todas as suas criaturas têm +50 DEF.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 165
+  },
+  {
+    "id": "fragmentos_do_tempo__selo_viajante",
+    "nome": "Selo Viajante",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Marca contratos sem facção.",
+    "habilidade": "Uma vez por turno: escolha 1 criatura inimiga; ela perde 50 DEF até o fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 166
+  },
+  {
+    "id": "fragmentos_do_tempo__frasco_de_eco",
+    "nome": "Frasco de Eco",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Guarda um grito curto.",
+    "habilidade": "Uma vez por turno: +50 ATQ a 1 criatura até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 167
+  },
+  {
+    "id": "fragmentos_do_tempo__pedra_de_calma",
+    "nome": "Pedra de Calma",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Reduz ruído de fendas.",
+    "habilidade": "Suas criaturas não podem ter VEL reduzida por efeitos inimigos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 168
+  },
+  {
+    "id": "fragmentos_do_tempo__mapa_rasgado",
+    "nome": "Mapa Rasgado",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Rotas entre lores.",
+    "habilidade": "Uma vez por jogo: devolva 1 carta Fragmentos do Tempo do Relicário à mão.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 169
+  },
+  {
+    "id": "fragmentos_do_tempo__chave_sem_porta",
+    "nome": "Chave Sem Porta",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Abre o que não tem dono.",
+    "habilidade": "Feitiços Normais seus de custo 1 custam 0 uma vez por turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 170
+  },
+  {
+    "id": "fragmentos_do_tempo__escudo_de_estrada",
+    "nome": "Escudo de Estrada",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Proteção de viajantes.",
+    "habilidade": "1 criatura equipada tem Escudo 200 permanente enquanto este Artefato existir.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 171
+  },
+  {
+    "id": "fragmentos_do_tempo__motor_portatil",
+    "nome": "Motor Portátil",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Energia sem bandeira.",
+    "habilidade": "Uma vez por turno: +200 ATQ a 1 criatura até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 172
+  },
+  {
+    "id": "fragmentos_do_tempo__relogio_de_bolso_neutro",
+    "nome": "Relógio de Bolso Neutro",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Marca turnos sem ritual.",
+    "habilidade": "No início do seu turno: Escudo 100 nos Núcleos até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 173
+  },
+  {
+    "id": "fragmentos_do_tempo__adaga_de_intervalo",
+    "nome": "Adaga de Intervalo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Corta no espaço entre fases.",
+    "habilidade": "Uma vez por turno: escolha 1 criatura sua; ela ganha Transbordo neste turno (excesso de dano após destruir vai aos Núcleos).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 174
+  },
+  {
+    "id": "fragmentos_do_tempo__ancora_portatil",
+    "nome": "Âncora Portátil",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Fixa sua posição no fluxo.",
+    "habilidade": "Enquanto em campo: você não sofre fadiga na primeira compra falha (1x por jogo).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 175
+  },
+  {
+    "id": "fragmentos_do_tempo__espelho_de_contrato",
+    "nome": "Espelho de Contrato",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Reflete pactos genéricos.",
+    "habilidade": "Uma vez por turno: copie o bônus de afinidade de 1 criatura sua em outra até fim do turno (só números).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 176
+  },
+  {
+    "id": "fragmentos_do_tempo__bussola_do_fluxo",
+    "nome": "Bússola do Fluxo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Aponta a fase mais próxima.",
+    "habilidade": "Uma vez por turno: avance ou atrase a fase em 1 (pague 1 Energia).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 177
+  },
+  {
+    "id": "fragmentos_do_tempo__cofre_cinza",
+    "nome": "Cofre Cinza",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Guarda o que nenhuma lore quer.",
+    "habilidade": "Uma vez por turno: pague 1 Energia; compre 1 carta e depois descarte 1.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 178
+  },
+  {
+    "id": "fragmentos_do_tempo__torre_portatil",
+    "nome": "Torre Portátil",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Fortificação desmontável.",
+    "habilidade": "Aliados +200 DEF. Uma vez por turno: Escudo 300 em 1 criatura por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 179
+  },
+  {
+    "id": "fragmentos_do_tempo__catalisador_livre",
+    "nome": "Catalisador Livre",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Acelera qualquer evolução.",
+    "habilidade": "Forma Superior e Versão Cibernética custam 1 Energia a menos sob seu controle.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 180
+  },
+  {
+    "id": "fragmentos_do_tempo__rede_de_resposta",
+    "nome": "Rede de Resposta",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Amplifica interrupções.",
+    "habilidade": "Feitiços Resposta seus custam 1 Energia de Resposta a menos (mín. 0).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 181
+  },
+  {
+    "id": "fragmentos_do_tempo__nucleo_portatil",
+    "nome": "Núcleo Portátil",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Bateria de tempo líquido.",
+    "habilidade": "No início do seu turno: cure +200 DEF perdida em todas as suas criaturas OU Escudo 200 nos Núcleos até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 182
+  },
+  {
+    "id": "fragmentos_do_tempo__cetro_sem_trono",
+    "nome": "Cetro Sem Trono",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Lendária",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Poder sem reino.",
+    "habilidade": "Uma vez por turno: +500 ATQ a 1 aliada até fim do turno. cartas de Fragmentos do Tempo seus têm +1 VEL.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 183
+  },
+  {
+    "id": "fragmentos_do_tempo__arquivo_cinza",
+    "nome": "Arquivo Cinza",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Artefato",
+    "classe": "Lendária",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Biblioteca sem dono.",
+    "habilidade": "Uma vez por turno (Principal): pague 1 Energia e compre 1 carta. Fusões com carta da mesma afinidade custam 0 Energia extra.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 184
+  },
+  {
+    "id": "fragmentos_do_tempo__pulso_menor",
+    "nome": "Pulso Menor",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Choque leve de tempo.",
+    "habilidade": "Escolha 1 criatura inimiga: cause 50 de dano (Escudo -> DEF).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 185
+  },
+  {
+    "id": "fragmentos_do_tempo__curativo_rapido",
+    "nome": "Curativo Rápido",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Bandagem temporal.",
+    "habilidade": "Escolha 1 criatura aliada: restaure até 100 de DEF perdida (não ultrapassa a DEF máxima).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 186
+  },
+  {
+    "id": "fragmentos_do_tempo__po_de_atraso",
+    "nome": "Pó de Atraso",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Areia que freia.",
+    "habilidade": "Escolha 1 criatura inimiga: ela perde 2 VEL até o fim do turno (mín. 1).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 187
+  },
+  {
+    "id": "fragmentos_do_tempo__escudo_momentaneo",
+    "nome": "Escudo Momentâneo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Barreira de um sopro.",
+    "habilidade": "Escolha 1 criatura aliada: ela ganha 100 de Escudo por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 188
+  },
+  {
+    "id": "fragmentos_do_tempo__reordenacao",
+    "nome": "Reordenação",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Embaralha a mão do destino curto.",
+    "habilidade": "Descarte até 2 cartas; compre o mesmo número.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 189
+  },
+  {
+    "id": "fragmentos_do_tempo__corte_limpo",
+    "nome": "Corte Limpo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Remoção cirúrgica leve.",
+    "habilidade": "Até o fim do turno, todas as criaturas inimigas perdem 50 DEF.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 190
+  },
+  {
+    "id": "fragmentos_do_tempo__parada_curta",
+    "nome": "Parada Curta",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Resposta",
+    "lore": "Trava um golpe.",
+    "habilidade": "Resposta: Cancele 1 ataque que acabou de ser declarado.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 191
+  },
+  {
+    "id": "fragmentos_do_tempo__impulso_neutro",
+    "nome": "Impulso Neutro",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Força compartilhada.",
+    "habilidade": "Até o fim do turno, todas as suas criaturas ganham +200 ATQ.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 192
+  },
+  {
+    "id": "fragmentos_do_tempo__ruptura_de_fase",
+    "nome": "Ruptura de Fase",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Empurra o ciclo.",
+    "habilidade": "Avance a fase +1. Escudo 300 em 1 aliada por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 193
+  },
+  {
+    "id": "fragmentos_do_tempo__negacao_simples",
+    "nome": "Negação Simples",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Eclipse",
+    "timing": "Resposta",
+    "lore": "Cancela magia sem ritual.",
+    "habilidade": "Resposta: Interrompe 1 Feitiço Normal.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 194
+  },
+  {
+    "id": "fragmentos_do_tempo__segundo_folego",
+    "nome": "Segundo Fôlego",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Recupera o que foi gasto.",
+    "habilidade": "Cura uma criatura (+300 DEF perdida). Compre 1 carta.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 195
+  },
+  {
+    "id": "fragmentos_do_tempo__rajada_cinza",
+    "nome": "Rajada Cinza",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Rajada sem brasão.",
+    "habilidade": "Cause 500 de dano a 1 criatura inimiga (Escudo -> DEF).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 196
+  },
+  {
+    "id": "fragmentos_do_tempo__muralha_instantanea",
+    "nome": "Muralha Instantânea",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Defesa coletiva rápida.",
+    "habilidade": "Todas as suas criaturas ganham Escudo 500 por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 197
+  },
+  {
+    "id": "fragmentos_do_tempo__silencio_de_mercado",
+    "nome": "Silêncio de Mercado",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Resposta",
+    "lore": "Cala um efeito pago.",
+    "habilidade": "Resposta: Interrompe 1 invocação de criatura. O invocador perde 100 Núcleos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 198
+  },
+  {
+    "id": "fragmentos_do_tempo__decreto_sem_rei",
+    "nome": "Decreto Sem Rei",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Eclipse",
+    "timing": "Normal",
+    "lore": "Lei sem facção.",
+    "habilidade": "Destrua 1 Artefato inimigo. Suas criaturas +300 ATQ até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 199
+  },
+  {
+    "id": "fragmentos_do_tempo__estalo_do_fluxo",
+    "nome": "Estalo do Fluxo",
+    "baralho": "Fragmentos do Tempo",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Manhã",
+    "timing": "Resposta",
+    "lore": "O tempo estala e corta.",
+    "habilidade": "Resposta: Interrompe 1 ataque OU 1 Feitiço Normal. Compre 1 carta.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Fluxo Neutro",
+      "corBorda": "#3A3A42",
+      "corFundoStats": "#C8C2B4"
+    },
+    "catalogIndex": 200
+  }
+]

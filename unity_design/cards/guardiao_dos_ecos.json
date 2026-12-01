@@ -1,0 +1,537 @@
+[
+  {
+    "id": "guardiao_dos_ecos__sentinela_de_cristal",
+    "nome": "Sentinela de Cristal",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Sentinela moldada em cristal temporal que guarda memórias intactas.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 70,
+    "defesa": 55,
+    "velocidade": 2,
+    "custo": 1,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 1
+  },
+  {
+    "id": "guardiao_dos_ecos__eco_menor",
+    "nome": "Eco Menor",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Fragmento animado de uma batalha esquecida.",
+    "habilidade": "Quando esta carta entra em campo, cause 50 de dano a 1 criatura inimiga (Escudo -> DEF).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 80,
+    "defesa": 60,
+    "velocidade": 4,
+    "custo": 1,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 2
+  },
+  {
+    "id": "guardiao_dos_ecos__arquivista_runico",
+    "nome": "Arquivista Rúnico",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Guardião que cataloga fendas abertas pela guerra cósmica.",
+    "habilidade": "Até o fim do turno, todas as suas criaturas ganham +50 ATQ.",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: Uma vez por turno: compre 1 carta."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 120,
+    "defesa": 90,
+    "velocidade": 4,
+    "custo": 2,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 3
+  },
+  {
+    "id": "guardiao_dos_ecos__vigilante_do_alba",
+    "nome": "Vigilante do Alba",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Sentinela que fortalece sob a primeira luz.",
+    "habilidade": "Quando ataca na Manhã: +1 VEL adicional neste ataque.",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: Ataques desta criatura têm Transbordo na Manhã."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 280,
+    "defesa": 220,
+    "velocidade": 5,
+    "custo": 2,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 4
+  },
+  {
+    "id": "guardiao_dos_ecos__eco_ressonante",
+    "nome": "Eco Ressonante",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Entidade nascida da ressonância de eras passadas.",
+    "habilidade": "O próximo ataque desta criatura neste turno causa o dobro de dano (não acumula com outro x2).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 300,
+    "defesa": 250,
+    "velocidade": 6,
+    "custo": 2,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 5
+  },
+  {
+    "id": "guardiao_dos_ecos__guardiao_do_indice",
+    "nome": "Guardião do Índice",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Estabiliza fendas temporais com a presença do Arquivo.",
+    "habilidade": "Uma vez por turno: compre 1 carta se controla outro Guardião dos Ecos.",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: A compra extra sobe para 2 cartas se controla 2+ do baralho."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 850,
+    "defesa": 1000,
+    "velocidade": 7,
+    "custo": 3,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 6
+  },
+  {
+    "id": "guardiao_dos_ecos__primordial_do_arquivo",
+    "nome": "Primordial do Arquivo",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Eco ancestral cristalizado no coração do Arquivo.",
+    "habilidade": "Transbordo: o excesso de dano após destruir uma criatura vai aos Núcleos. Ao destruir criatura: ganhe Escudo 300 nos Núcleos por 2 turnos.",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: Escudo nos Núcleos ao destruir sobe para 500."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 900,
+    "defesa": 1100,
+    "velocidade": 6,
+    "custo": 4,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 7
+  },
+  {
+    "id": "guardiao_dos_ecos__runa_memoria_viva",
+    "nome": "Runa Memória Viva",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "O núcleo vivo dos arquivos eternos.",
+    "habilidade": "Ímpeto: pode atacar no turno em que entra em campo. Quando entra em campo, invoque 1 criatura Comum do seu Relicário sem pagar custo (ela não pode atacar neste turno).",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: A criatura invocada do Relicário ganha Ímpeto."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": 1900,
+    "defesa": 2000,
+    "velocidade": 8,
+    "custo": 5,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 8
+  },
+  {
+    "id": "guardiao_dos_ecos__pulso_de_runa",
+    "nome": "Pulso de Runa",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Cântico que faz o passado reforçar o presente.",
+    "habilidade": "Escolha 1 criatura aliada: ela ganha 100 de Escudo por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 9
+  },
+  {
+    "id": "guardiao_dos_ecos__fragmento_selado",
+    "nome": "Fragmento Selado",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Estilhaço do Arquivo que enfraquece defesas.",
+    "habilidade": "Até o fim do turno, todas as criaturas inimigas perdem 50 DEF.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 10
+  },
+  {
+    "id": "guardiao_dos_ecos__reflexo_curativo",
+    "nome": "Reflexo Curativo",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Memória cristalizada que restaura feridas.",
+    "habilidade": "Escolha 1 criatura aliada: restaure até 100 de DEF perdida (não ultrapassa a DEF máxima).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 11
+  },
+  {
+    "id": "guardiao_dos_ecos__indice_protetor",
+    "nome": "Índice Protetor",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Resposta",
+    "lore": "Página viva do Arquivo que se fecha sobre um golpe.",
+    "habilidade": "Resposta: Interrompe 1 ataque declarado. Escudo 300 na criatura alvo do ataque (se ainda em campo) por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 12
+  },
+  {
+    "id": "guardiao_dos_ecos__cantico_do_alba",
+    "nome": "Cântico do Alba",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Hino que sincroniza aliados na Manhã.",
+    "habilidade": "Aumenta o ataque de aliados (+200 até fim do turno). Se fase Manhã: +1 VEL a todas as suas criaturas até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 13
+  },
+  {
+    "id": "guardiao_dos_ecos__arquivo_selado",
+    "nome": "Arquivo Selado",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Pulso que distorce o campo e endurece aliados.",
+    "habilidade": "Todas as suas criaturas ganham Escudo 700 por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 14
+  },
+  {
+    "id": "guardiao_dos_ecos__guardiao_arquivo",
+    "nome": "Guardião Arquivo",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Noite",
+    "timing": "Resposta",
+    "lore": "Invocação máxima das memórias do Arquivo.",
+    "habilidade": "Resposta: cure 1 criatura aliada em até 1200 de DEF perdida ou Interrompe 1 Feitiço Normal inimigo.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 15
+  },
+  {
+    "id": "guardiao_dos_ecos__reliquia_eco",
+    "nome": "Relíquia Eco",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Ampulheta com areia de horas perdidas.",
+    "habilidade": "No início do seu turno: +50 ATQ a 1 criatura aliada até fim do turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 16
+  },
+  {
+    "id": "guardiao_dos_ecos__cristal_primordial",
+    "nome": "Cristal Primordial",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Aprisiona um instante inteiro em sua estrutura.",
+    "habilidade": "Aliados têm +200 ATQ enquanto este Artefato estiver em campo.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 17
+  },
+  {
+    "id": "guardiao_dos_ecos__espelho_do_indice",
+    "nome": "Espelho do Índice",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Artefato",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Reflete a força de quem domina o tempo.",
+    "habilidade": "Uma vez por turno: escolha 1 criatura aliada; o próximo ataque dela tem Transbordo.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 18
+  },
+  {
+    "id": "guardiao_dos_ecos__selo_do_arquivo",
+    "nome": "Selo do Arquivo",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Runa que canaliza horas perdidas.",
+    "habilidade": "Quando uma criatura sua é destruída: ganhe Escudo 200 nos Núcleos até fim do próximo turno.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 19
+  },
+  {
+    "id": "guardiao_dos_ecos__nucleo_guardiao",
+    "nome": "Núcleo Guardião",
+    "baralho": "Guardião dos Ecos",
+    "tipo": "Artefato",
+    "classe": "Lendária",
+    "afinidade": "Noite",
+    "timing": "Normal",
+    "lore": "Coração do Arquivo em forma de relíquia.",
+    "habilidade": "Uma vez por turno (Principal): pague 1 Energia e compre 1 carta. Fusões deste baralho custam 1 Energia a menos (mín. 0).",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Arquivo Ciano",
+      "corBorda": "#1A4A5C",
+      "corFundoStats": "#D4E8E4"
+    },
+    "catalogIndex": 20
+  }
+]

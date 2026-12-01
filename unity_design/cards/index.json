@@ -1,0 +1,41 @@
+{
+  "total": 200,
+  "baralhos": {
+    "Guardião dos Ecos": 20,
+    "Tecnorruptura": 20,
+    "Selvagens do Vórtice": 20,
+    "Ordem da Aurora Eterna": 20,
+    "Sombra do Eclipse": 20,
+    "Vespera": 20,
+    "Fragmentos do Tempo": 80
+  },
+  "tipos": {
+    "Criatura": 85,
+    "Feitiço": 60,
+    "Artefato": 55
+  },
+  "files": {
+    "all": "cards/all_cards.json",
+    "byDeck": [
+      "cards/guardiao_dos_ecos.json",
+      "cards/tecnorruptura.json",
+      "cards/selvagens_do_vortice.json",
+      "cards/ordem_da_aurora_eterna.json",
+      "cards/sombra_do_eclipse.json",
+      "cards/vespera.json",
+      "cards/fragmentos_do_tempo.json"
+    ]
+  },
+  "classes": {
+    "Comum": 71,
+    "Rara": 57,
+    "Épica": 43,
+    "Lendária": 29
+  },
+  "afinidades": {
+    "Manhã": 54,
+    "Noite": 68,
+    "Tarde": 48,
+    "Eclipse": 30
+  }
+}

@@ -1,0 +1,531 @@
+[
+  {
+    "id": "ordem_da_aurora_eterna__novico_da_luz",
+    "nome": "Noviço da Luz",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Iniciante consagrado à primeira luz.",
+    "habilidade": "Nenhuma.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 60,
+    "defesa": 70,
+    "velocidade": 3,
+    "custo": 1,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 61
+  },
+  {
+    "id": "ordem_da_aurora_eterna__clerigo_da_alvorada",
+    "nome": "Clérigo da Alvorada",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Canaliza o brilho da Aurora para os fiéis.",
+    "habilidade": "Quando esta carta entra em campo, cure +100 DEF perdida em 1 aliada.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 100,
+    "defesa": 120,
+    "velocidade": 4,
+    "custo": 2,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 62
+  },
+  {
+    "id": "ordem_da_aurora_eterna__paladino_do_alba",
+    "nome": "Paladino do Alba",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Jurou purificar as sombras da entropia.",
+    "habilidade": "Se a fase do campo for Manhã, o próximo ataque desta criatura causa o dobro de dano.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": 300,
+    "defesa": 450,
+    "velocidade": 6,
+    "custo": 2,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 63
+  },
+  {
+    "id": "ordem_da_aurora_eterna__alvorada_suprema",
+    "nome": "Alvorada Suprema",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Criatura",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Clérigo que repele a decadência temporal.",
+    "habilidade": "Quando esta criatura ataca, a criatura alvo perde 200 DEF até o fim do turno.",
+    "evolucao": {
+      "categoria": "Versão Cibernética",
+      "texto": "Versão Cibernética. Custo: +2 Energia e sacrificar 1 Artefato. Ao evoluir: +300 ATQ, +100 DEF e +2 VEL (exige sacrificar 1 Artefato e +2 Energia). Extra: ao atacar, o alvo perde 300 DEF; restaure até 200 de DEF perdida nesta criatura."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": 350,
+    "defesa": 400,
+    "velocidade": 6,
+    "custo": 2,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 64
+  },
+  {
+    "id": "ordem_da_aurora_eterna__arauto_da_esperanca",
+    "nome": "Arauto da Esperança",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Criatura",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Voz da Aurora no campo de batalha.",
+    "habilidade": "Uma vez por turno: cure +300 DEF perdida em todas as suas criaturas.",
+    "evolucao": {
+      "categoria": "Forma Superior",
+      "texto": "Forma Superior. Custo: +1 Energia (criatura em campo desde o turno anterior). Ao evoluir: +200 ATQ, +200 DEF e +1 VEL. Extra: A cura em massa sobe para +500 DEF perdida."
+    },
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 700,
+    "defesa": 900,
+    "velocidade": 5,
+    "custo": 3,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 65
+  },
+  {
+    "id": "ordem_da_aurora_eterna__sumo_da_aurora",
+    "nome": "Sumo da Aurora",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Criatura",
+    "classe": "Lendária",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Encarnação da primeira manhã.",
+    "habilidade": "Ímpeto se a fase for Manhã. Quando entra em campo, escolha: destruir 1 Feitiço ou efeito contínuo inimigo, OU recuperar 500 Núcleos (máximo 2000).",
+    "evolucao": {
+      "categoria": "Modo Ancião",
+      "texto": "Modo Ancião. Custo: +2 Energia na Noite ou Eclipse. Ao evoluir: +250 ATQ, +250 DEF e Ímpeto neste turno (exige Noite/Eclipse e +2 Energia). Extra: Ao entrar também: todas as aliadas Escudo 300 por 2 turnos."
+    },
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": 1900,
+    "defesa": 2100,
+    "velocidade": 7,
+    "custo": 5,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 66
+  },
+  {
+    "id": "ordem_da_aurora_eterna__bencao_menor",
+    "nome": "Bênção Menor",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Prece rápida dos clérigos.",
+    "habilidade": "Até o fim do turno, todas as suas criaturas ganham +50 ATQ.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 67
+  },
+  {
+    "id": "ordem_da_aurora_eterna__raio_purificador",
+    "nome": "Raio Purificador",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Luz que enfraquece a entropia.",
+    "habilidade": "Até o fim do turno, todas as criaturas inimigas perdem 50 DEF.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 68
+  },
+  {
+    "id": "ordem_da_aurora_eterna__cura_da_aurora",
+    "nome": "Cura da Aurora",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Restaura forças sob qualquer fase.",
+    "habilidade": "Escolha 1 criatura aliada: restaure até 300 de DEF perdida (não ultrapassa a DEF máxima).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 69
+  },
+  {
+    "id": "ordem_da_aurora_eterna__veu_solar",
+    "nome": "Véu Solar",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Feitiço",
+    "classe": "Rara",
+    "afinidade": "Manhã",
+    "timing": "Resposta",
+    "lore": "Escudo de luz solidificada.",
+    "habilidade": "Resposta: Escudo 300 em 1 criatura aliada por 2 turnos. Se o alvo era um ataque, esse ataque perde 200 de dano.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 70
+  },
+  {
+    "id": "ordem_da_aurora_eterna__renascimento_radiante",
+    "nome": "Renascimento Radiante",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Invoca reforço abençoado.",
+    "habilidade": "Invoca 1 criatura da mão com custo <= 3 sem pagar Energia (conta como invocação do turno).",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 3,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 71
+  },
+  {
+    "id": "ordem_da_aurora_eterna__juizo_da_luz",
+    "nome": "Juízo da Luz",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Feitiço",
+    "classe": "Lendária",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "A Aurora julga o campo.",
+    "habilidade": "Duplica o dano do próximo ataque de 1 criatura aliada. Se fase Manhã: esse ataque tem Transbordo.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 72
+  },
+  {
+    "id": "ordem_da_aurora_eterna__interdicao_sagrada",
+    "nome": "Interdição Sagrada",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Feitiço",
+    "classe": "Épica",
+    "afinidade": "Manhã",
+    "timing": "Resposta",
+    "lore": "Selo que cancela a treva.",
+    "habilidade": "Resposta: Interrompe 1 Feitiço inimigo. Cure +200 Núcleos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com carta da mesma afinidade"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 73
+  },
+  {
+    "id": "ordem_da_aurora_eterna__calice_da_primeira_manha",
+    "nome": "Cálice da Primeira Manhã",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Preserva a chama imune ao tempo.",
+    "habilidade": "No fim do seu turno: cure +100 DEF perdida em 1 aliada.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 74
+  },
+  {
+    "id": "ordem_da_aurora_eterna__escudo_solar",
+    "nome": "Escudo Solar",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Artefato",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Luz forjada para resistir às sombras.",
+    "habilidade": "1 criatura equipada (escolha ao ativar) tem Escudo 100 permanente enquanto este Artefato existir.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 75
+  },
+  {
+    "id": "ordem_da_aurora_eterna__reliquia_do_clerigo",
+    "nome": "Relíquia do Clérigo",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Artefato",
+    "classe": "Rara",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Irradia esperança constante.",
+    "habilidade": "Enquanto este Artefato estiver em campo, todas as suas criaturas têm +100 DEF.",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 2,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 76
+  },
+  {
+    "id": "ordem_da_aurora_eterna__luz_consagrada",
+    "nome": "Luz Consagrada",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Artefato",
+    "classe": "Lendária",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Foco da fé da Ordem.",
+    "habilidade": "Uma vez por turno: +500 ATQ a 1 aliada até fim do turno. Fusões com criatura lendária não exigem sacrificar a lendária (ainda exige o outro material).",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com criatura lendária"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 4,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 77
+  },
+  {
+    "id": "ordem_da_aurora_eterna__esperanca_eterna",
+    "nome": "Esperança Eterna",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Artefato",
+    "classe": "Lendária",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Âncora da Aurora além do Eclipse.",
+    "habilidade": "Enquanto em campo: você não pode perder por fadiga de Espólio. Uma vez por jogo: se Núcleos <= 500, cure-os para 1000.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 5,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 78
+  },
+  {
+    "id": "ordem_da_aurora_eterna__hino_do_renascimento",
+    "nome": "Hino do Renascimento",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Feitiço",
+    "classe": "Comum",
+    "afinidade": "Manhã",
+    "timing": "Normal",
+    "lore": "Cântico que ergue os caídos.",
+    "habilidade": "Escolha 1 criatura aliada: restaure até 100 de DEF perdida (não ultrapassa a DEF máxima).",
+    "evolucao": null,
+    "fusao": {
+      "permite": true,
+      "texto": "Com artefato do mesmo baralho"
+    },
+    "ataque": null,
+    "defesa": null,
+    "velocidade": null,
+    "custo": 1,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 79
+  },
+  {
+    "id": "ordem_da_aurora_eterna__guardia_da_aurora",
+    "nome": "Guardiã da Aurora",
+    "baralho": "Ordem da Aurora Eterna",
+    "tipo": "Criatura",
+    "classe": "Comum",
+    "afinidade": "Tarde",
+    "timing": "Normal",
+    "lore": "Sentinela que mantém a luz após o meio-dia.",
+    "habilidade": "Quando esta carta entra em campo, Escudo 100 em 1 criatura aliada por 2 turnos.",
+    "evolucao": null,
+    "fusao": {
+      "permite": false,
+      "texto": "Não se funde"
+    },
+    "ataque": 130,
+    "defesa": 200,
+    "velocidade": 5,
+    "custo": 2,
+    "ui": {
+      "paleta": "Alvorada Dourada",
+      "corBorda": "#5C3D12",
+      "corFundoStats": "#F0E0B0"
+    },
+    "catalogIndex": 80
+  }
+]
