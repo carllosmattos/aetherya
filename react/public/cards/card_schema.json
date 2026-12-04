@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aetheria.card",
+  "title": "AetheriaCard",
+  "type": "object",
+  "required": [
+    "id",
+    "nome",
+    "baralho",
+    "tipo",
+    "classe",
+    "afinidade",
+    "timing",
+    "habilidade",
+    "custo"
+  ],
+  "properties": {
+    "id": { "type": "string", "description": "slug estável baralho__nome" },
+    "nome": { "type": "string" },
+    "baralho": { "type": "string" },
+    "tipo": { "enum": ["Criatura", "Feitiço", "Artefato"] },
+    "classe": { "enum": ["Comum", "Rara", "Épica", "Lendária"] },
+    "afinidade": { "enum": ["Manhã", "Tarde", "Noite", "Eclipse"] },
+    "timing": { "enum": ["Normal", "Resposta"] },
+    "lore": { "type": "string" },
+    "habilidade": { "type": "string" },
+    "evolucao": {
+      "type": ["object", "null"],
+      "properties": {
+        "categoria": {
+          "type": ["string", "null"],
+          "enum": ["Forma Superior", "Versão Cibernética", "Modo Ancião", null]
+        },
+        "texto": { "type": "string" }
+      }
+    },
+    "fusao": {
+      "type": "object",
+      "properties": {
+        "permite": { "type": "boolean" },
+        "texto": { "type": "string" }
+      },
+      "required": ["permite", "texto"]
+    },
+    "ataque": { "type": ["integer", "null"] },
+    "defesa": { "type": ["integer", "null"] },
+    "velocidade": { "type": ["integer", "null"] },
+    "custo": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "ui": {
+      "type": "object",
+      "description": "Só para fase visual posterior",
+      "properties": {
+        "paleta": { "type": "string" },
+        "corBorda": { "type": "string" },
+        "corFundoStats": { "type": "string" }
+      }
+    },
+    "catalogIndex": { "type": "integer" }
+  }
+}
