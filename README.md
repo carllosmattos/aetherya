@@ -6,6 +6,7 @@ Jogo de cartas — pacote de design + protótipo de mecânicas.
 | :--- | :--- |
 | `unity_design/` | Regras, mecânicas, cartas JSON, schema, prompts |
 | `godot/` | **Protótipo jogável Godot 4** (hotseat, UI placeholder) |
+| `react/` | Cliente **React + R3F** (tabuleiro 3D / animações) — regras de `C:\workspace\aetheria` |
 
 ## Jogar o protótipo
 
