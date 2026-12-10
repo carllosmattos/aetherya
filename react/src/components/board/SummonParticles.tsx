@@ -76,7 +76,7 @@ function BurstCloud({
   return (
     <points ref={points} position={position} geometry={geo}>
       <pointsMaterial
-        color="#7beeff"
+        color="#e0c070"
         size={0.18}
         transparent
         depthWrite={false}

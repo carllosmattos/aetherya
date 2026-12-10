@@ -60,11 +60,24 @@ export type PlayerState = {
   reliquary: CardInstance[]
   creatures: (CardInstance | null)[]
   support: (CardInstance | null)[]
+  /** Feitiços / Respostas no slot F (visíveis até o início do próximo turno do dono). */
+  spellStack: CardInstance[]
   playerShields: Shield[]
   isFirstPlayer: boolean
   playerTurnCount: number
   summonedCreatureThisTurn: boolean
   mulliganUsed: boolean
+}
+
+/** Voo 3D de zona → Espólio/Relicário (UI consome e dá ack). */
+export type VisualFlight = {
+  id: string
+  card: CardInstance
+  owner: PlayerId
+  from: 'hand' | 'creature' | 'support' | 'spell'
+  /** Índice na mão ou slot no campo / pilha F. */
+  fromIndex: number
+  to: 'reliquary' | 'deck'
 }
 
 export type MatchState = {
@@ -74,6 +87,8 @@ export type MatchState = {
   active: PlayerId
   /** Dono do turno (não muda na janela de resposta) */
   turnOwner: PlayerId
+  /** Incrementa a cada passagem de vez (ampulheta) — mesmo se a CPU resolver no mesmo tick. */
+  turnFlipSerial: number
   phase: TurnPhase
   uiMode: UiMode
   globalTurn: number
@@ -91,6 +106,8 @@ export type MatchState = {
   mulliganSelected: number[]
   pending: PendingAction | null
   uiHint: string
+  /** Filas de animação (destruição, fim de feitiço, descarte…). */
+  visualFlights: VisualFlight[]
 }
 
 /** Vista leve para cálculo de stats (afinidade / artefatos) */
@@ -122,6 +139,7 @@ export function createEmptyPlayer(id: PlayerId, name: string): PlayerState {
     reliquary: [],
     creatures: [null, null, null],
     support: [null, null],
+    spellStack: [],
     playerShields: [],
     isFirstPlayer: false,
     playerTurnCount: 0,
@@ -146,6 +164,7 @@ export function clonePlayer(p: PlayerState): PlayerState {
     reliquary: [...p.reliquary],
     creatures: [...p.creatures],
     support: [...p.support],
+    spellStack: [...p.spellStack],
     playerShields: [...p.playerShields],
   }
 }
@@ -158,11 +177,34 @@ export function cloneState(state: MatchState): MatchState {
     log: [...state.log],
     mulliganSelected: [...state.mulliganSelected],
     pending: state.pending ? { ...state.pending } : null,
+    visualFlights: [...state.visualFlights],
     calendar: {
       ...state.calendar,
       segments: [...state.calendar.segments],
     },
     matchConfig: { ...state.matchConfig },
+  }
+}
+
+let _flightSeq = 0
+export function makeVisualFlight(
+  partial: Omit<VisualFlight, 'id'> & { id?: string },
+): VisualFlight {
+  _flightSeq += 1
+  return {
+    id: partial.id ?? `vf-${_flightSeq}-${partial.card.instanceId}`,
+    card: partial.card,
+    owner: partial.owner,
+    from: partial.from,
+    fromIndex: partial.fromIndex,
+    to: partial.to,
+  }
+}
+
+export function ackVisualFlight(state: MatchState, flightId: string): MatchState {
+  return {
+    ...state,
+    visualFlights: state.visualFlights.filter((f) => f.id !== flightId),
   }
 }
 
@@ -228,7 +270,21 @@ export function removeCreatureToReliquary(state: MatchState, card: CardInstance)
   let p = clonePlayer(getPlayer(state, found.player.id))
   p.creatures = p.creatures.map((c, i) => (i === found.slot ? null : c))
   p.reliquary = [...p.reliquary, card]
-  return setPlayer(state, p)
+  let s = setPlayer(state, p)
+  s = {
+    ...s,
+    visualFlights: [
+      ...s.visualFlights,
+      makeVisualFlight({
+        card,
+        owner: found.player.id,
+        from: 'creature',
+        fromIndex: found.slot,
+        to: 'reliquary',
+      }),
+    ],
+  }
+  return s
 }
 
 export function absorbPlayerShields(player: PlayerState, damage: number): {

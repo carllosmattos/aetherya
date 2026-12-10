@@ -1,8 +1,9 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+// Repo: carllosmattos/aetherya → Pages em /aetherya/
 export default defineConfig({
+  base: '/aetherya/',
   plugins: [react()],
   server: {
     host: true,

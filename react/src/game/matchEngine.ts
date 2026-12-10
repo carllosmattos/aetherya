@@ -29,10 +29,12 @@ import {
   firstFreeSlot,
   findCardOnBoard,
   replaceBoardCard,
+  removeCreatureToReliquary,
   checkVictory,
   toView,
   tickPlayerShields,
   type PendingAction,
+  makeVisualFlight,
 } from './matchState'
 import { resolveCoresAttack, resolveCreatureAttack } from './combat'
 import { onEnterField, tryResolveResponse } from './effects'
@@ -81,6 +83,7 @@ function cloneP(p: PlayerState): PlayerState {
     reliquary: [...p.reliquary],
     creatures: [...p.creatures],
     support: [...p.support],
+    spellStack: [...(p.spellStack ?? [])],
     playerShields: [...p.playerShields],
   }
 }
@@ -108,6 +111,7 @@ export function createMatch(
     p2,
     active: 'p1',
     turnOwner: 'p1',
+    turnFlipSerial: 0,
     phase: 'mulligan',
     uiMode: 'select_mulligan',
     globalTurn: 0,
@@ -123,6 +127,7 @@ export function createMatch(
     mulliganSelected: [],
     pending: null,
     uiHint: 'MULLIGAN — clique nas cartas ruins, depois confirme (ou confirme sem marcar).',
+    visualFlights: [],
   }
   state = addLog(state, `Seu baralho: ${p1DeckName}. CPU: ${p2DeckName}.`)
   state = addLog(
@@ -340,22 +345,27 @@ export function playHandCardAuto(state: MatchState, index: number): MatchState {
   return commitNormalSpell(s, index)
 }
 
-/** Compat: clique em slot — se há carta selecionada e slot vazio, joga; senão auto-slot como Godot */
+/** Compat: clique / drop em slot */
 export function playSelectedToSlot(
   state: MatchState,
-  zone: 'creature' | 'support',
+  zone: 'creature' | 'support' | 'spell',
   slot: number,
   handIndex?: number,
 ): MatchState {
-  if (state.phase !== 'main' || state.active !== 'p1') {
-    return { ...state, uiHint: 'Só pode invocar na sua fase Principal.' }
-  }
   const idx = handIndex ?? state.selectedHandIndex
   if (idx == null) {
     return { ...state, uiHint: 'Selecione ou arraste uma carta da mão primeiro.' }
   }
   const card = state.p1.hand[idx]
   if (!card) return state
+
+  if (zone === 'spell') {
+    return playSpellToField(state, idx)
+  }
+
+  if (state.phase !== 'main' || state.active !== 'p1') {
+    return { ...state, uiHint: 'Só pode invocar na sua fase Principal.' }
+  }
 
   if (zone === 'creature') {
     if (card.def.tipo !== 'Criatura') {
@@ -389,6 +399,37 @@ export function playSelectedToSlot(
   }
 
   return { ...state, uiHint: 'Tipo de carta não combina com o slot.' }
+}
+
+/** Drop no slot F — Feitiço normal (Principal) ou Resposta (janela de Resposta). */
+export function playSpellToField(state: MatchState, handIndex: number): MatchState {
+  const card = getPlayer(state, state.active).hand[handIndex]
+  if (!card) return state
+  if (card.def.tipo !== 'Feitiço') {
+    return { ...state, uiHint: 'Só Feitiços vão no slot F.' }
+  }
+
+  if (state.phase === 'response' && state.active === 'p1') {
+    if (!isResponse(card.def)) {
+      return { ...state, uiHint: 'Na janela de Resposta, só Feitiço Resposta.' }
+    }
+    return playResponse(state, handIndex)
+  }
+
+  if (state.phase !== 'main' || state.active !== state.turnOwner) {
+    return { ...state, uiHint: 'Feitiço normal só na fase Principal.' }
+  }
+  if (isResponse(card.def)) {
+    return { ...state, uiHint: 'Feitiço Resposta só na janela de Resposta (solte no F).' }
+  }
+  if (state.active !== 'p1' && state.active !== 'p2') return state
+  if (getPlayer(state, state.active).energyAvailable < card.def.custo) {
+    return {
+      ...state,
+      uiHint: `Energia insuficiente (tem ${getPlayer(state, state.active).energyAvailable}, precisa E${card.def.custo}).`,
+    }
+  }
+  return commitNormalSpell(cloneState(state), handIndex)
 }
 
 function commitSummon(state: MatchState, handIndex: number, slot: number): MatchState {
@@ -448,8 +489,9 @@ function commitNormalSpell(state: MatchState, handIndex: number): MatchState {
   // Reserva custo e carta; resolve após janela de Resposta
   p.energyAvailable -= card.def.custo
   p.hand = p.hand.filter((_, i) => i !== handIndex)
+  p.spellStack = [...p.spellStack, card]
   s = setPlayer(s, p)
-  s = addLog(s, `${p.name} declara Feitiço ${card.def.nome}.`)
+  s = addLog(s, `${p.name} declara Feitiço ${card.def.nome} no slot F.`)
   s.selectedHandIndex = null
 
   const pending: PendingAction = {
@@ -512,9 +554,10 @@ export function playResponse(state: MatchState, handIndex: number): MatchState {
   if (p.responseEnergy < spell.def.custo) return addLog(s, 'Energia de Resposta insuficiente.')
   p.responseEnergy -= spell.def.custo
   p.hand = p.hand.filter((_, i) => i !== handIndex)
-  p.reliquary = [...p.reliquary, spell]
+  // Fica no F até o jogador que jogou passar a vez (flush no endTurn)
+  p.spellStack = [...p.spellStack, spell]
   s = setPlayer(s, p)
-  s = addLog(s, `${p.name} joga Resposta: ${spell.def.nome}.`)
+  s = addLog(s, `${p.name} joga Resposta ${spell.def.nome} no slot F.`)
   if (s.pending) {
     s = tryResolveResponse(s, spell, s.pending)
     s.active = s.pending!.actor
@@ -535,10 +578,7 @@ function resolveAfterResponse(state: MatchState): MatchState {
     if (pending.interrupted) {
       const found = findCardOnBoard(s, pending.sourceId)
       if (found) {
-        let p = cloneP(found.player)
-        p.creatures = p.creatures.map((c, i) => (i === found.slot ? null : c))
-        p.reliquary = [...p.reliquary, found.card]
-        s = setPlayer(s, p)
+        s = removeCreatureToReliquary(s, found.card)
         s = addLog(s, `Invocação de ${found.card.def.nome} Interrompida.`)
       }
     } else if (pending.sourceId) {
@@ -599,21 +639,20 @@ function resolveAfterResponse(state: MatchState): MatchState {
     let actor = cloneP(getPlayer(s, pending.actor))
     if (pending.interrupted || !spell) {
       if (spell) {
-        // Custo não volta (regra Godot); carta vai ao Relicário
-        actor.reliquary = [...actor.reliquary, spell]
+        // Custo não volta; carta permanece no F até o fim do turno do jogador
         s = setPlayer(s, actor)
-        s = addLog(s, `Feitiço ${spell.def.nome} Interrompido.`)
+        s = addLog(s, `Feitiço ${spell.def.nome} Interrompido (permanece no F até o fim do turno).`)
       }
     } else {
       const dmg = spell.def.custo * 100
       let opp = cloneP(getOpponent(s, pending.actor))
       opp.núcleos -= dmg
-      actor.reliquary = [...actor.reliquary, spell]
+      // Efeito resolve agora; carta só vai ao Relicário ao passar a vez (sem duração multi-turno ainda)
       s = setPlayer(s, actor)
       s = setPlayer(s, opp)
       s = addLog(
         s,
-        `${actor.name} resolve ${spell.def.nome}: −${dmg} Núcleos em ${opp.name} (resolução simplificada).`,
+        `${actor.name} resolve ${spell.def.nome}: −${dmg} Núcleos em ${opp.name} (carta no F até passar a vez).`,
       )
       s = checkVictory(s)
     }
@@ -818,11 +857,30 @@ export function endTurn(state: MatchState): MatchState {
     return s
   }
 
+  // Feitiços/Respostas do F → Relicário ao passar a vez (+ voos)
+  const flush = p.spellStack
+  if (flush.length > 0) {
+    const flights = flush.map((card, i) =>
+      makeVisualFlight({
+        card,
+        owner: pid,
+        from: 'spell',
+        fromIndex: i,
+        to: 'reliquary',
+      }),
+    )
+    p.reliquary = [...p.reliquary, ...flush]
+    p.spellStack = []
+    s.visualFlights = [...s.visualFlights, ...flights]
+    s = addLog(s, `${p.name}: ${flush.length} carta(s) do slot F → Relicário.`)
+  }
+
   s = setPlayer(s, p)
   s = setPlayer(s, opp)
   s = addLog(s, `Fim do turno de ${p.name}.`)
   s.turnOwner = pid === 'p1' ? 'p2' : 'p1'
   s.active = s.turnOwner
+  s.turnFlipSerial += 1
   s.selectedHandIndex = null
   s.selectedAttackerId = null
   return beginTurn(s)
@@ -836,11 +894,42 @@ function discardFromHand(state: MatchState, index: number): MatchState {
   p.hand = p.hand.filter((_, i) => i !== index)
   p.reliquary = [...p.reliquary, card]
   s = setPlayer(s, p)
+  s.visualFlights = [
+    ...s.visualFlights,
+    makeVisualFlight({
+      card,
+      owner: p.id,
+      from: 'hand',
+      fromIndex: index,
+      to: 'reliquary',
+    }),
+  ]
   s = addLog(s, `${p.name} descarta ${card.def.nome}.`)
   if (p.hand.length <= RULES.handLimit) {
+    // Também flushea F do jogador que está encerrando via descarte
+    p = cloneP(getPlayer(s, p.id))
+    if (p.spellStack.length > 0) {
+      const flush = p.spellStack
+      s.visualFlights = [
+        ...s.visualFlights,
+        ...flush.map((c, i) =>
+          makeVisualFlight({
+            card: c,
+            owner: p.id,
+            from: 'spell',
+            fromIndex: i,
+            to: 'reliquary',
+          }),
+        ),
+      ]
+      p.reliquary = [...p.reliquary, ...flush]
+      p.spellStack = []
+      s = setPlayer(s, p)
+    }
     s = addLog(s, `Fim do turno de ${p.name}.`)
     s.turnOwner = p.id === 'p1' ? 'p2' : 'p1'
     s.active = s.turnOwner
+    s.turnFlipSerial += 1
     return beginTurn(s)
   }
   return s
@@ -907,6 +996,16 @@ function evolveCreature(state: MatchState, creature: CardInstance): MatchState {
       permVel: creature.permVel + 2,
     }
     s = setPlayer(s, p)
+    s.visualFlights = [
+      ...s.visualFlights,
+      makeVisualFlight({
+        card: art,
+        owner: p.id,
+        from: 'support',
+        fromIndex: artSlot,
+        to: 'reliquary',
+      }),
+    ]
     s = replaceBoardCard(s, c)
     s = addLog(s, `${c.def.nome} evolui: Versão Cibernética (sacrifica ${art.def.nome}).`)
     return s

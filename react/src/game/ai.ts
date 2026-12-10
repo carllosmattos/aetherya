@@ -21,25 +21,47 @@ import {
   firstFreeSlot,
 } from './matchState'
 
-function runSimpleAi(state: MatchState): MatchState {
-  let s = state
-  if (s.phase === 'game_over') return s
-
-  switch (s.phase) {
+/** Delay entre passos da CPU (ms) — dá tempo ao giro da ampulheta e às animações. */
+export function aiStepDelayMs(phase: MatchState['phase']): number {
+  switch (phase) {
     case 'mulligan':
-      return aiMulligan(s)
+      return 700
     case 'main':
-      return aiMain(s)
+      return 900
     case 'battle':
-      return aiBattle(s)
+      return 950
     case 'response':
-      return aiResponse(s)
     case 'intercept':
-      return aiIntercept(s)
+      return 750
     case 'discard':
-      return aiDiscard(s)
+      return 550
     default:
-      return s
+      return 800
+  }
+}
+
+/**
+ * Um único passo da CPU. O motor não chama mais a IA no mesmo tick —
+ * `useMatch` agenda estes passos com delay.
+ */
+export function runSimpleAiStep(state: MatchState): MatchState {
+  if (state.phase === 'game_over' || state.active !== 'p2') return state
+
+  switch (state.phase) {
+    case 'mulligan':
+      return aiMulligan(state)
+    case 'main':
+      return aiMainStep(state)
+    case 'battle':
+      return aiBattleStep(state)
+    case 'response':
+      return aiResponse(state)
+    case 'intercept':
+      return aiIntercept(state)
+    case 'discard':
+      return aiDiscardStep(state)
+    default:
+      return state
   }
 }
 
@@ -49,56 +71,40 @@ function aiMulligan(state: MatchState): MatchState {
   for (let i = 0; i < p.hand.length; i++) {
     const c = p.hand[i]
     if (c.def.custo >= 4 || isResponse(c.def)) {
-      // toggle via selectHandCard in mulligan
       s = selectHandCard(s, i)
     }
   }
   return confirmMulligan(s)
 }
 
-function aiMain(state: MatchState): MatchState {
-  let s = state
-  let guard = 0
-  while (guard++ < 8 && s.phase === 'main' && s.active === 'p2' && s.winner == null) {
-    const p = getPlayer(s, 'p2')
-    let played = false
+/** Uma carta jogada, ou vai à batalha se não houver jogada. */
+function aiMainStep(state: MatchState): MatchState {
+  if (state.phase !== 'main' || state.active !== 'p2') return state
+  const p = getPlayer(state, 'p2')
 
-    if (!p.summonedCreatureThisTurn && firstFreeSlot(p.creatures) >= 0) {
-      const idx = cheapest(p.hand, 'Criatura', p.energyAvailable)
-      if (idx >= 0) {
-        s = playHandCardAuto(s, idx)
-        played = true
-      }
-    }
-    if (!played && firstFreeSlot(p.support) >= 0) {
-      const idx = cheapest(p.hand, 'Artefato', p.energyAvailable)
-      if (idx >= 0) {
-        s = playHandCardAuto(s, idx)
-        played = true
-      }
-    }
-    if (!played) {
-      const idx = cheapestSpell(p.hand, p.energyAvailable)
-      if (idx >= 0) {
-        s = playHandCardAuto(s, idx)
-        played = true
-      }
-    }
-    if (!played) break
-    // Resposta do humano pode ter pausado — se ainda for main/p2 continua
-    if (s.phase !== 'main' || s.active !== 'p2') return s
+  if (!p.summonedCreatureThisTurn && firstFreeSlot(p.creatures) >= 0) {
+    const idx = cheapest(p.hand, 'Criatura', p.energyAvailable)
+    if (idx >= 0) return playHandCardAuto(state, idx)
   }
-  if (s.phase === 'main' && s.active === 'p2') s = goToBattle(s)
-  return s
+  if (firstFreeSlot(p.support) >= 0) {
+    const idx = cheapest(p.hand, 'Artefato', p.energyAvailable)
+    if (idx >= 0) return playHandCardAuto(state, idx)
+  }
+  {
+    const idx = cheapestSpell(p.hand, p.energyAvailable)
+    if (idx >= 0) return playHandCardAuto(state, idx)
+  }
+  return goToBattle(state)
 }
 
-function aiBattle(state: MatchState): MatchState {
-  let s = state
+/** Um ataque, ou encerra o turno se não houver mais. */
+function aiBattleStep(state: MatchState): MatchState {
+  if (state.phase !== 'battle' || state.active !== 'p2') return state
+
   for (let i = 0; i < 3; i++) {
-    if (s.phase !== 'battle' || s.active !== 'p2' || s.winner != null) break
-    const c = s.p2.creatures[i]
+    const c = state.p2.creatures[i]
     if (!c || !canAttackThisTurn(c)) continue
-    s = selectAttacker(s, i)
+    let s = selectAttacker(state, i)
     if (s.uiMode !== 'select_attack_target') continue
 
     let target: number | null = null
@@ -109,13 +115,10 @@ function aiBattle(state: MatchState): MatchState {
         target = ti
       }
     })
-    if (target != null && weakest <= 500) s = attackCreature(s, target)
-    else s = attackCores(s)
-
-    if (s.phase !== 'battle' || s.active !== 'p2') return s
+    if (target != null && weakest <= 500) return attackCreature(s, target)
+    return attackCores(s)
   }
-  if (s.phase === 'battle' && s.active === 'p2') s = endTurn(s)
-  return s
+  return endTurn(state)
 }
 
 function aiResponse(state: MatchState): MatchState {
@@ -144,13 +147,11 @@ function aiIntercept(state: MatchState): MatchState {
   return passIntercept(state)
 }
 
-function aiDiscard(state: MatchState): MatchState {
-  let s = state
-  while (s.phase === 'discard' && getPlayer(s, 'p2').hand.length > 7) {
-    // discard last
-    s = selectHandCard(s, getPlayer(s, 'p2').hand.length - 1)
-  }
-  return s
+function aiDiscardStep(state: MatchState): MatchState {
+  if (state.phase !== 'discard' || state.active !== 'p2') return state
+  const p = getPlayer(state, 'p2')
+  if (p.hand.length <= 7) return state
+  return selectHandCard(state, p.hand.length - 1)
 }
 
 function cheapest(hand: CardInstance[], tipo: string, max: number): number {
@@ -177,6 +178,5 @@ function cheapestSpell(hand: CardInstance[], max: number): number {
   return best
 }
 
-bindSimpleAi(runSimpleAi)
-
-export { runSimpleAi }
+/** Motor não executa IA no mesmo tick — identidade. */
+bindSimpleAi((s) => s)

@@ -37,7 +37,7 @@ export const DATA_PATHS = {
   /** Catálogo embutido (cópia de workspace) */
   allCards: '/cards/all_cards.json',
   cardSchema: '/cards/card_schema.json',
-  cardBack: '/assets/cards/verso.jpg',
+  cardBack: '/assets/cards/verso.jpg?v=light-blue',
   rulesSummary: '/rules/resumo_de_mesa.md',
   /** Origem canônica no disco (não servida pelo Vite) */
   workspaceRoot: 'C:\\workspace\\aetheria',

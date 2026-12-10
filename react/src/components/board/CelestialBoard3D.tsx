@@ -16,8 +16,14 @@ import { getAttack, getSpeed, type CardInstance } from '../../game/cardInstance'
 import { AnimatedCard } from './AnimatedCard'
 import { SummonParticles, type Burst } from './SummonParticles'
 import { LandscapeTerrain } from './LandscapeTerrain'
-import { creaturePos, supportPos, sideForPlayer } from './slotLayout'
+import { creaturePos, supportPos, spellPos, sideForPlayer } from './slotLayout'
 import PhaseStepper from '../PhaseStepper'
+import { Hand3D, handFanWorldHint, type FlyJob } from './Hand3D'
+import { CardStack3D } from './CardStack3D'
+import { ZoneFlightLayer, type LocalZoneFlight } from './ZoneFlightLayer'
+import type { ZoneCaveTarget } from '../ZoneCavePanel'
+import { isResponse } from '../../game/cardInstance'
+import { PALETTE } from '../../theme/palette'
 
 function useBoardSurfaceTexture() {
   return useMemo(() => {
@@ -27,13 +33,13 @@ function useBoardSurfaceTexture() {
     const ctx = canvas.getContext('2d')!
 
     const grad = ctx.createRadialGradient(1024, 768, 100, 1024, 768, 1100)
-    grad.addColorStop(0, '#0f2142')
-    grad.addColorStop(0.6, '#081226')
-    grad.addColorStop(1, '#040814')
+    grad.addColorStop(0, PALETTE.boardFeltTop)
+    grad.addColorStop(0.55, PALETTE.boardFeltMid)
+    grad.addColorStop(1, PALETTE.boardFeltEdge)
     ctx.fillStyle = grad
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)'
+    ctx.strokeStyle = 'rgba(196, 163, 90, 0.35)'
     ctx.lineWidth = 3
     ;[220, 380, 560, 720].forEach((r) => {
       ctx.beginPath()
@@ -41,8 +47,8 @@ function useBoardSurfaceTexture() {
       ctx.stroke()
     })
 
-    for (let i = 0; i < 400; i++) {
-      ctx.fillStyle = `rgba(180, 225, 255, ${Math.random() * 0.6})`
+    for (let i = 0; i < 350; i++) {
+      ctx.fillStyle = `rgba(232, 208, 144, ${Math.random() * 0.35})`
       ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2)
     }
 
@@ -58,14 +64,15 @@ function createSlotTexture(type: 'square' | 'vertical', labelText: string) {
   canvas.height = type === 'vertical' ? 768 : 512
   const ctx = canvas.getContext('2d')!
 
-  ctx.fillStyle = '#071229'
+  const isSpell = labelText === 'F'
+  ctx.fillStyle = isSpell ? '#3a1828' : PALETTE.slotFill
   ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-  ctx.strokeStyle = '#d4af37'
+  ctx.strokeStyle = isSpell ? PALETTE.spell : PALETTE.slotBorder
   ctx.lineWidth = 14
   ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36)
 
-  ctx.strokeStyle = '#00e5ff'
+  ctx.strokeStyle = isSpell ? 'rgba(200, 90, 120, 0.55)' : PALETTE.slotInner
   ctx.lineWidth = 5
   ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64)
 
@@ -73,7 +80,7 @@ function createSlotTexture(type: 'square' | 'vertical', labelText: string) {
   const cy = canvas.height / 2 - (labelText ? 30 : 0)
 
   if (labelText === 'RELICÁRIO') {
-    ctx.strokeStyle = '#e6c15c'
+    ctx.strokeStyle = PALETTE.accentGold
     ctx.lineWidth = 5
     for (let a = 0; a < Math.PI * 6; a += 0.1) {
       const r = a * 5
@@ -87,14 +94,26 @@ function createSlotTexture(type: 'square' | 'vertical', labelText: string) {
       }
     }
     ctx.stroke()
+  } else if (isSpell) {
+    ctx.strokeStyle = 'rgba(220, 120, 150, 0.85)'
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.moveTo(cx, cy - 70)
+    ctx.lineTo(cx + 70, cy)
+    ctx.lineTo(cx, cy + 70)
+    ctx.lineTo(cx - 70, cy)
+    ctx.closePath()
+    ctx.stroke()
+    ctx.fillStyle = 'rgba(180, 60, 100, 0.35)'
+    ctx.fill()
   } else {
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.7)'
+    ctx.strokeStyle = 'rgba(196, 163, 90, 0.75)'
     ctx.lineWidth = 3
     ctx.beginPath()
     ctx.arc(cx, cy, 85, 0, Math.PI * 2)
     ctx.stroke()
 
-    ctx.fillStyle = '#7beeff'
+    ctx.fillStyle = PALETTE.slotEmblem
     ctx.beginPath()
     ctx.moveTo(cx, cy - 95)
     ctx.lineTo(cx + 18, cy - 18)
@@ -109,10 +128,10 @@ function createSlotTexture(type: 'square' | 'vertical', labelText: string) {
   }
 
   if (labelText) {
-    ctx.fillStyle = '#f5d77f'
-    ctx.font = 'bold 42px Georgia, serif'
+    ctx.fillStyle = isSpell ? '#f0a0b8' : PALETTE.accentGold
+    ctx.font = isSpell ? 'bold 72px Georgia, serif' : 'bold 42px Georgia, serif'
     ctx.textAlign = 'center'
-    ctx.fillText(labelText, cx, canvas.height - 65)
+    ctx.fillText(labelText, cx, isSpell ? cy + 28 : canvas.height - 65)
   }
 
   const texture = new THREE.CanvasTexture(canvas)
@@ -167,32 +186,121 @@ function CardSlot({
         map={texture}
         roughness={0.3}
         metalness={0.4}
-        emissive={lit ? '#00e5ff' : '#000000'}
+        emissive={lit ? PALETTE.accentGold : '#000000'}
         emissiveIntensity={lit ? (dropHighlight ? 0.55 : 0.35) : 0}
       />
     </mesh>
   )
 }
 
+type Dust = { x: number; y: number; z: number; vy: number; life: number; max: number }
+
 function CosmicHourglass({
-  flipped,
+  turnFlipSerial,
+  phase,
   position = [11.2, 1.85, 0],
 }: {
-  flipped: boolean
+  turnFlipSerial: number
+  phase: string
   position?: [number, number, number]
 }) {
   const groupRef = useRef<THREE.Group>(null)
+  const dustRef = useRef<THREE.Points>(null)
   const lightRef = useRef<THREE.PointLight>(null)
-  const targetRotZ = flipped ? Math.PI : 0
+  /** Ângulo acumulado do giro vertical (eixo X). */
+  const spinAngle = useRef(0)
+  /** Quantos giros de 360° ainda faltam na fila. */
+  const flipsQueued = useRef(0)
+  const lastSerial = useRef(turnFlipSerial)
+  const dust = useRef<Dust[]>([])
 
-  useFrame(({ clock }) => {
+  const dustGeo = useMemo(() => {
+    const g = new THREE.BufferGeometry()
+    const n = 48
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3))
+    g.setAttribute('aAlpha', new THREE.BufferAttribute(new Float32Array(n), 1))
+    return g
+  }, [])
+
+  const dustMat = useMemo(
+    () =>
+      new THREE.PointsMaterial({
+        color: PALETTE.hourglassSand,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false,
+        sizeAttenuation: true,
+      }),
+    [],
+  )
+
+  useFrame(({ clock }, dt) => {
     const t = clock.getElapsedTime()
+
+    // Serial sobe a cada passagem de vez (CPU no mesmo tick ainda conta)
+    if (phase !== 'mulligan' && turnFlipSerial > lastSerial.current) {
+      flipsQueued.current += turnFlipSerial - lastSerial.current
+      lastSerial.current = turnFlipSerial
+    } else if (phase === 'mulligan') {
+      lastSerial.current = turnFlipSerial
+      flipsQueued.current = 0
+      spinAngle.current = 0
+    }
+
+    const spinning = flipsQueued.current > 0
+    if (spinning) {
+      // ~0.9s por giro completo no eixo X (vertical)
+      spinAngle.current += dt * (Math.PI * 2 * 1.15)
+      if (spinAngle.current >= Math.PI * 2) {
+        spinAngle.current -= Math.PI * 2
+        flipsQueued.current -= 1
+        if (flipsQueued.current <= 0) {
+          flipsQueued.current = 0
+          spinAngle.current = 0
+        }
+      }
+    }
+
+    // Poeira contínua — topo nunca seca
+    const particles = dust.current
+    if (particles.length < 40 && Math.random() < 0.55) {
+      particles.push({
+        x: (Math.random() - 0.5) * 0.12,
+        y: 0.45 + Math.random() * 0.2,
+        z: (Math.random() - 0.5) * 0.12,
+        vy: 0.55 + Math.random() * 0.45,
+        life: 0,
+        max: 0.55 + Math.random() * 0.35,
+      })
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i]
+      p.life += dt
+      p.y -= p.vy * dt
+      p.x += Math.sin(t * 8 + i) * 0.01 * dt
+      if (p.life >= p.max || p.y < -0.55) particles.splice(i, 1)
+    }
+
+    const pos = dustGeo.getAttribute('position') as THREE.BufferAttribute
+    const arr = pos.array as Float32Array
+    arr.fill(0)
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i]
+      arr[i * 3] = p.x
+      arr[i * 3 + 1] = p.y
+      arr[i * 3 + 2] = p.z
+    }
+    pos.needsUpdate = true
+    if (dustRef.current) dustRef.current.visible = !spinning
+
     if (groupRef.current) {
-      groupRef.current.rotation.z += (targetRotZ - groupRef.current.rotation.z) * 0.08
-      groupRef.current.rotation.y = t * 0.35
+      groupRef.current.rotation.x = spinAngle.current
+      groupRef.current.rotation.y = spinning ? 0 : Math.sin(t * 0.35) * 0.06
+      groupRef.current.rotation.z = 0
     }
     if (lightRef.current) {
-      lightRef.current.intensity = 5.5 + Math.sin(t * 3) * 1.2
+      lightRef.current.intensity = 3 + Math.sin(t * 2.2) * 0.5
     }
   })
 
@@ -203,39 +311,66 @@ function CosmicHourglass({
 
   return (
     <group ref={groupRef} position={position}>
-      <pointLight ref={lightRef} color="#00e5ff" distance={14} intensity={6} />
+      <pointLight ref={lightRef} color={PALETTE.hourglassSand} distance={12} intensity={3.2} />
 
       <mesh position={[0, 0.58, 0]} rotation={[Math.PI, 0, 0]}>
         <coneGeometry args={[0.85, 1.15, 24, 1, true]} />
-        <meshPhysicalMaterial color="#aaf5ff" transparent opacity={0.42} roughness={0.1} transmission={0.8} />
+        <meshPhysicalMaterial
+          color={PALETTE.hourglassGlass}
+          transparent
+          opacity={0.4}
+          roughness={0.12}
+          transmission={0.75}
+        />
       </mesh>
 
       <mesh position={[0, -0.58, 0]}>
         <coneGeometry args={[0.85, 1.15, 24, 1, true]} />
-        <meshPhysicalMaterial color="#aaf5ff" transparent opacity={0.42} roughness={0.1} transmission={0.8} />
+        <meshPhysicalMaterial
+          color={PALETTE.hourglassGlass}
+          transparent
+          opacity={0.4}
+          roughness={0.12}
+          transmission={0.75}
+        />
       </mesh>
 
+      {/* Topo sempre cheio */}
+      <mesh position={[0, 0.52, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[0.68, 0.9, 20]} />
+        <meshStandardMaterial
+          color={PALETTE.hourglassSand}
+          emissive={PALETTE.hourglassSand}
+          emissiveIntensity={0.5}
+          roughness={0.85}
+        />
+      </mesh>
+
+      {/* Base com um pouco de areia (sensação) */}
       <mesh position={[0, -0.72, 0]}>
-        <coneGeometry args={[0.7, 0.8, 24]} />
-        <meshStandardMaterial color="#00e5ff" emissive="#00b8d4" emissiveIntensity={2.2} />
+        <coneGeometry args={[0.35, 0.28, 16]} />
+        <meshStandardMaterial
+          color={PALETTE.hourglassSand}
+          emissive={PALETTE.hourglassSand}
+          emissiveIntensity={0.35}
+          roughness={0.9}
+        />
       </mesh>
 
-      <mesh position={[0, -0.45, 0]}>
-        <cylinderGeometry args={[0.04, 0.04, 1.1, 12]} />
-        <meshStandardMaterial color="#00e5ff" emissive="#00b8d4" emissiveIntensity={2.5} />
-      </mesh>
+      {/* Só partículas caindo — sem tubo sólido */}
+      <points ref={dustRef} geometry={dustGeo} material={dustMat} />
 
       {[-1.2, 1.2].map((y, idx) => (
         <mesh key={idx} position={[0, y, 0]}>
           <cylinderGeometry args={[1.05, 1.05, 0.16, 24]} />
-          <meshStandardMaterial color="#d4af37" metalness={0.85} roughness={0.25} />
+          <meshStandardMaterial color={PALETTE.hourglassFrame} metalness={0.85} roughness={0.25} />
         </mesh>
       ))}
 
       {pillars.map((pos, idx) => (
         <mesh key={idx} position={pos}>
           <cylinderGeometry args={[0.07, 0.07, 2.4, 12]} />
-          <meshStandardMaterial color="#d4af37" metalness={0.85} roughness={0.25} />
+          <meshStandardMaterial color={PALETTE.hourglassFrame} metalness={0.85} roughness={0.25} />
         </mesh>
       ))}
     </group>
@@ -243,32 +378,42 @@ function CosmicHourglass({
 }
 
 export type BoardMatchHandlers = {
-  onEmptyCreatureSlot: (owner: 'p1' | 'p2', slot: number) => void
-  onEmptySupportSlot: (owner: 'p1' | 'p2', slot: number) => void
+  onEmptyCreatureSlot: (owner: 'p1' | 'p2', slot: number, handIndex?: number) => void
+  onEmptySupportSlot: (owner: 'p1' | 'p2', slot: number, handIndex?: number) => void
+  onEmptySpellSlot: (owner: 'p1' | 'p2', handIndex?: number) => void
   onCreatureCard: (owner: 'p1' | 'p2', slot: number) => void
+  onSelectHand: (index: number) => void
+  onDoublePlayHand: (index: number) => void
+  onOpenZone: (cave: ZoneCaveTarget) => void
+  onAckFlight: (id: string) => void
 }
 
 type BoardSceneProps = {
-  flipped: boolean
   match: MatchState | null
   handlers: BoardMatchHandlers
   dragHandIndex: number | null
+  setDragHandIndex: (i: number | null) => void
   onHoverSlot: (name: string | null) => void
   onHoverCard: (card: CardInstance | null) => void
+  localFlights: LocalZoneFlight[]
+  onAckLocalFlight: (id: string) => void
 }
 
 function BoardScene({
-  flipped,
   match,
   handlers,
   dragHandIndex,
+  setDragHandIndex,
   onHoverSlot,
   onHoverCard,
+  localFlights,
+  onAckLocalFlight,
 }: BoardSceneProps) {
   const surfaceTex = useBoardSurfaceTexture()
   const textures = useMemo(
     () => ({
       standard: createSlotTexture('square', ''),
+      spell: createSlotTexture('square', 'F'),
       relicario: createSlotTexture('vertical', 'RELICÁRIO'),
       espolio: createSlotTexture('vertical', 'ESPÓLIO'),
     }),
@@ -293,8 +438,86 @@ function BoardScene({
     [boardW / 2, boardD / 2],
   ]
 
-  const dragging = dragHandIndex != null
-  const dragCard = dragging && match ? match.p1.hand[dragHandIndex] : null
+  const [flying, setFlying] = useState<FlyJob | null>(null)
+  const [dragLocal, setDragLocal] = useState<THREE.Vector3 | null>(null)
+  const dragLocalRef = useRef<THREE.Vector3 | null>(null)
+  dragLocalRef.current = dragLocal
+
+  const dragging = dragHandIndex != null && flying == null
+  const dragCard = dragging && match ? match.p1.hand[dragHandIndex!] : null
+
+  const beginFlyToSlot = (zone: 'creature' | 'support' | 'spell', slot: number) => {
+    if (dragHandIndex == null || !match || flying) return false
+    const card = match.p1.hand[dragHandIndex]
+    if (!card) return false
+    if (zone === 'creature' && card.def.tipo !== 'Criatura') return false
+    if (zone === 'support' && card.def.tipo !== 'Artefato') return false
+    if (zone === 'spell' && card.def.tipo !== 'Feitiço') return false
+    if (zone === 'creature' && match.p1.creatures[slot]) return false
+    if (zone === 'support' && match.p1.support[slot]) return false
+    if (zone === 'spell') {
+      const okMain = match.phase === 'main' && match.active === 'p1' && !isResponse(card.def)
+      const okResp = match.phase === 'response' && match.active === 'p1' && isResponse(card.def)
+      if (!okMain && !okResp) return false
+    }
+    const from = dragLocalRef.current
+      ? ([dragLocalRef.current.x, dragLocalRef.current.y, dragLocalRef.current.z] as [
+          number,
+          number,
+          number,
+        ])
+      : handFanWorldHint(dragHandIndex, match.p1.hand.length)
+    const to =
+      zone === 'creature'
+        ? creaturePos(1, slot)
+        : zone === 'support'
+          ? supportPos(1, slot)
+          : spellPos(1)
+    setFlying({
+      card,
+      handIndex: dragHandIndex,
+      from,
+      to,
+      zone,
+      slot,
+    })
+    setDragHandIndex(null)
+    setDragLocal(null)
+    return true
+  }
+
+  const tryDropAt = (local: THREE.Vector3 | null): boolean => {
+    if (!local || !match || dragHandIndex == null || flying) return false
+    const card = match.p1.hand[dragHandIndex]
+    if (!card) return false
+    const DROP_R2 = 1.55 * 1.55
+    let best: { zone: 'creature' | 'support' | 'spell'; slot: number; d2: number } | null = null
+    if (card.def.tipo === 'Criatura' && match.phase === 'main') {
+      for (let slot = 0; slot < 3; slot++) {
+        if (match.p1.creatures[slot]) continue
+        const [x, , z] = creaturePos(1, slot)
+        const d2 = (local.x - x) ** 2 + (local.z - z) ** 2
+        if (d2 <= DROP_R2 && (!best || d2 < best.d2)) best = { zone: 'creature', slot, d2 }
+      }
+    } else if (card.def.tipo === 'Artefato' && match.phase === 'main') {
+      for (let slot = 0; slot < 2; slot++) {
+        if (match.p1.support[slot]) continue
+        const [x, , z] = supportPos(1, slot)
+        const d2 = (local.x - x) ** 2 + (local.z - z) ** 2
+        if (d2 <= DROP_R2 && (!best || d2 < best.d2)) best = { zone: 'support', slot, d2 }
+      }
+    } else if (card.def.tipo === 'Feitiço') {
+      const okMain = match.phase === 'main' && match.active === 'p1' && !isResponse(card.def)
+      const okResp = match.phase === 'response' && match.active === 'p1' && isResponse(card.def)
+      if (okMain || okResp) {
+        const [x, , z] = spellPos(1)
+        const d2 = (local.x - x) ** 2 + (local.z - z) ** 2
+        if (d2 <= DROP_R2) best = { zone: 'spell', slot: 0, d2 }
+      }
+    }
+    if (!best) return false
+    return beginFlyToSlot(best.zone, best.slot)
+  }
 
   const slots = useMemo(() => {
     const list: {
@@ -324,26 +547,63 @@ function BoardScene({
           tex: textures.standard,
           name: `Criatura C${idx + 1} (${ownerLabel})`,
           dropHighlight: !!canDrop,
-          onSelect: () => handlers.onEmptyCreatureSlot(owner, idx),
+          onSelect: () => {
+            if (owner === 'p1' && beginFlyToSlot('creature', idx)) return
+            handlers.onEmptyCreatureSlot(owner, idx)
+          },
         })
       })
 
-      ;[0, 1].forEach((idx) => {
+      // Fileira de trás: A1 · F · A2  (support indices 0 e 1)
+      ;([0, 1] as const).forEach((idx) => {
+        const label = idx === 0 ? 'A1' : 'A2'
         const canDrop =
           dragging &&
           owner === 'p1' &&
+          match?.phase === 'main' &&
           dragCard?.def.tipo === 'Artefato' &&
           !match?.p1.support[idx]
         list.push({
           id: `support-${side}-${idx}`,
-          pos: [([-1.35, 1.35] as const)[idx], 0, side * 4.65],
+          pos: [([-2.6, 2.6] as const)[idx], 0, side * 4.65],
           size: [2.1, 2.1],
           tex: textures.standard,
-          name: `Artefato A${idx + 1} (${ownerLabel})`,
+          name: `Artefato ${label} (${ownerLabel})`,
           dropHighlight: !!canDrop,
-          onSelect: () => handlers.onEmptySupportSlot(owner, idx),
+          onSelect: () => {
+            if (owner === 'p1' && beginFlyToSlot('support', idx)) return
+            handlers.onEmptySupportSlot(owner, idx)
+          },
         })
       })
+
+      {
+        const canDropSpell =
+          dragging &&
+          owner === 'p1' &&
+          dragCard?.def.tipo === 'Feitiço' &&
+          ((match?.phase === 'main' && match.active === 'p1' && dragCard && !isResponse(dragCard.def)) ||
+            (match?.phase === 'response' && match.active === 'p1' && dragCard && isResponse(dragCard.def)))
+        list.push({
+          id: `spell-${side}`,
+          pos: [0, 0, side * 4.65],
+          size: [2.1, 2.1],
+          tex: textures.spell,
+          name: `Feitiço F (${ownerLabel})`,
+          dropHighlight: !!canDropSpell,
+          onSelect: () => {
+            if (owner === 'p1' && beginFlyToSlot('spell', 0)) return
+            const p = owner === 'p1' ? match?.p1 : match?.p2
+            handlers.onOpenZone({
+              owner,
+              kind: 'spell',
+              title: `Feitiço F · ${ownerLabel}`,
+              cards: p?.spellStack ?? [],
+              faceDown: false,
+            })
+          },
+        })
+      }
 
       list.push({
         id: `relicario-${side}`,
@@ -351,6 +611,16 @@ function BoardScene({
         size: [2.2, 3.3],
         tex: textures.relicario,
         name: `Relicário (${ownerLabel})`,
+        onSelect: () => {
+          const p = owner === 'p1' ? match?.p1 : match?.p2
+          handlers.onOpenZone({
+            owner,
+            kind: 'reliquary',
+            title: `Relicário · ${ownerLabel}`,
+            cards: p?.reliquary ?? [],
+            faceDown: false,
+          })
+        },
       })
 
       list.push({
@@ -359,11 +629,14 @@ function BoardScene({
         size: [2.2, 3.3],
         tex: textures.espolio,
         name: `Espólio (${ownerLabel})`,
+        // Baralho oculto — sem painel
       })
     })
 
     return list
-  }, [textures, handlers, dragging, dragCard, match])
+    // beginFlyToSlot / setFlying estáveis o bastante via closure do render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [textures, handlers, dragging, dragCard, match, dragHandIndex, flying])
 
   const [bursts, setBursts] = useState<Burst[]>([])
   const seenIds = useRef<Set<string>>(new Set())
@@ -453,9 +726,9 @@ function BoardScene({
     phase === 'Eclipse' ||
     fieldVisual === 'EclipseSolar' ||
     fieldVisual === 'EclipseLunar'
-  const orbEmissive = nightBoard ? 5.5 : 2.2
-  const orbColor = nightBoard ? '#b8f4ff' : '#00e5ff'
-  const orbGlow = nightBoard ? '#7beeff' : '#00b8d4'
+  const orbEmissive = nightBoard ? 4.8 : 1.8
+  const orbColor = nightBoard ? PALETTE.orbNight : PALETTE.orbDay
+  const orbGlow = nightBoard ? PALETTE.orbNightGlow : PALETTE.orbDayGlow
 
   return (
     <>
@@ -475,18 +748,17 @@ function BoardScene({
               intensity={95}
               distance={55}
               decay={1.1}
-              color="#e8f7ff"
+              color={PALETTE.nightFill}
               castShadow={false}
             >
               <object3D attach="target" position={[0, 0.35, 0]} />
             </spotLight>
-            {/* Preenchimento amplo, também invisível */}
             <pointLight
               position={[0, 8, 0]}
               intensity={14}
               distance={40}
               decay={1.2}
-              color="#d4f0ff"
+              color={PALETTE.orbNight}
             />
           </>
         )}
@@ -505,16 +777,16 @@ function BoardScene({
         {borders.map((b, i) => (
           <mesh key={i} position={b.pos}>
             <boxGeometry args={b.size} />
-            <meshStandardMaterial color="#d4af37" metalness={0.85} roughness={0.25} />
+            <meshStandardMaterial color={PALETTE.boardFrame} metalness={0.85} roughness={0.25} />
           </mesh>
         ))}
 
         <mesh position={[0, 0.32, 0]}>
           <boxGeometry args={[boardW - 0.6, 0.08, 0.16]} />
           <meshStandardMaterial
-            color={orbColor}
+            color={PALETTE.boardDivider}
             emissive={orbGlow}
-            emissiveIntensity={nightBoard ? 3.2 : 2.2}
+            emissiveIntensity={nightBoard ? 2.4 : 1.2}
           />
         </mesh>
 
@@ -522,7 +794,7 @@ function BoardScene({
           <group key={i} position={[x, 0, z]}>
             <mesh position={[0, 0.2, 0]}>
               <cylinderGeometry args={[0.95, 1.15, 1.0, 24]} />
-              <meshStandardMaterial color="#d4af37" metalness={0.85} roughness={0.25} />
+              <meshStandardMaterial color={PALETTE.boardFrame} metalness={0.85} roughness={0.25} />
             </mesh>
             <mesh position={[0, 0.72, 0]}>
               <sphereGeometry args={[0.55, 24, 24]} />
@@ -561,17 +833,136 @@ function BoardScene({
         <SummonParticles bursts={bursts} />
         <Suspense fallback={null}>{fieldCards}</Suspense>
 
-        {/* Direita do tabuleiro (X+), centro entre jogadores (Z=0) */}
-        <CosmicHourglass flipped={flipped} position={[boardW / 2 + 2.2, 1.85, 0]} />
+        {match && (
+          <Suspense fallback={null}>
+            {([-1, 1] as const).map((side) => {
+              const owner = side === 1 ? ('p1' as const) : ('p2' as const)
+              const ownerLabel = side === 1 ? 'Você' : 'CPU'
+              const p = owner === 'p1' ? match.p1 : match.p2
+              return (
+                <group key={`stacks-${side}`}>
+                  <CardStack3D cards={p.deck} position={[5.9, 0.35, side * 3.55]} faceDown />
+                  <CardStack3D
+                    cards={p.reliquary}
+                    position={[-5.9, 0.35, side * 3.55]}
+                    faceDown
+                    onClick={() =>
+                      handlers.onOpenZone({
+                        owner,
+                        kind: 'reliquary',
+                        title: `Relicário · ${ownerLabel}`,
+                        cards: p.reliquary,
+                        faceDown: false,
+                      })
+                    }
+                  />
+                  <CardStack3D
+                    cards={p.spellStack ?? []}
+                    position={[0, 0.35, side * 4.65]}
+                    faceDown={false}
+                    onClick={() =>
+                      handlers.onOpenZone({
+                        owner,
+                        kind: 'spell',
+                        title: `Feitiço F · ${ownerLabel}`,
+                        cards: p.spellStack ?? [],
+                        faceDown: false,
+                      })
+                    }
+                  />
+                </group>
+              )
+            })}
+          </Suspense>
+        )}
+
+        {match && (
+          <Suspense fallback={null}>
+            <ZoneFlightLayer
+              flights={match.visualFlights ?? []}
+              localFlights={localFlights}
+              handCountHint={match.p1.hand.length + localFlights.length}
+              onAckEngine={handlers.onAckFlight}
+              onAckLocal={onAckLocalFlight}
+            />
+          </Suspense>
+        )}
+
+        <CosmicHourglass
+          turnFlipSerial={match?.turnFlipSerial ?? 0}
+          phase={match?.phase ?? 'mulligan'}
+          position={[boardW / 2 + 2.2, 1.85, 0]}
+        />
+
+        {match && (
+          <Suspense fallback={null}>
+            <Hand3D
+              cards={match.p1.hand}
+              interactive={
+                match.active === 'p1' &&
+                (match.phase === 'main' ||
+                  match.phase === 'mulligan' ||
+                  match.phase === 'response' ||
+                  match.phase === 'discard')
+              }
+              canDrag={
+                match.active === 'p1' && (match.phase === 'main' || match.phase === 'response')
+              }
+              selectedIndex={match.selectedHandIndex}
+              mulliganSelected={match.mulliganSelected}
+              dragIndex={dragHandIndex}
+              flying={flying}
+              hiddenInstanceIds={localFlights.map((f) => f.card.instanceId)}
+              dragLocal={dragLocal}
+              setDragLocal={setDragLocal}
+              onHoverCard={onHoverCard}
+              onSelect={(i) => handlers.onSelectHand(i)}
+              onDoublePlay={(i) => {
+                if (match.phase === 'main' && match.active === 'p1') {
+                  handlers.onDoublePlayHand(i)
+                }
+              }}
+              onDragStart={(i) => {
+                if (match.active !== 'p1') return
+                if (match.phase !== 'main' && match.phase !== 'response') return
+                setDragHandIndex(i)
+                handlers.onSelectHand(i)
+              }}
+              onDragEnd={(local) => {
+                if (tryDropAt(local)) return true
+                setDragHandIndex(null)
+                setDragLocal(null)
+                return false
+              }}
+              onFlyArrive={() => {
+                setFlying((job) => {
+                  if (job) {
+                    const commit = job
+                    window.setTimeout(() => {
+                      if (commit.zone === 'creature') {
+                        handlers.onEmptyCreatureSlot('p1', commit.slot, commit.handIndex)
+                      } else if (commit.zone === 'support') {
+                        handlers.onEmptySupportSlot('p1', commit.slot, commit.handIndex)
+                      } else {
+                        handlers.onEmptySpellSlot('p1', commit.handIndex)
+                      }
+                    }, 0)
+                  }
+                  return null
+                })
+              }}
+            />
+          </Suspense>
+        )}
       </group>
     </>
   )
 }
 
 const buttonStyle: CSSProperties = {
-  background: 'rgba(10, 22, 48, 0.85)',
-  border: '1px solid #d4af37',
-  color: '#f5d77f',
+  background: 'rgba(36, 28, 22, 0.9)',
+  border: `1px solid ${PALETTE.boardFrame}`,
+  color: PALETTE.accentGold,
   padding: '8px 14px',
   borderRadius: 6,
   cursor: 'pointer',
@@ -583,17 +974,22 @@ type Props = {
   match: MatchState | null
   handlers: BoardMatchHandlers
   dragHandIndex?: number | null
+  setDragHandIndex?: (i: number | null) => void
   onHoverCard?: (card: CardInstance | null) => void
+  localFlights?: LocalZoneFlight[]
+  onAckLocalFlight?: (id: string) => void
 }
 
 export default function CelestialBoard3D({
   match,
   handlers,
   dragHandIndex = null,
+  setDragHandIndex = () => {},
   onHoverCard,
+  localFlights = [],
+  onAckLocalFlight = () => {},
 }: Props) {
   const [hoveredZone, setHoveredZone] = useState<string | null>(null)
-  const [flipped, setFlipped] = useState(false)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const controlsRef = useRef<any>(null)
 
@@ -615,7 +1011,7 @@ export default function CelestialBoard3D({
   }
 
   return (
-    <div style={{ width: '100%', height: '100%', background: '#040711', position: 'relative' }}>
+    <div style={{ width: '100%', height: '100%', background: PALETTE.appBg, position: 'relative' }}>
       <div style={{ position: 'absolute', top: 16, right: 16, zIndex: 10, display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
         {(
           [
@@ -629,12 +1025,9 @@ export default function CelestialBoard3D({
             {btn.label}
           </button>
         ))}
-        <button type="button" onClick={() => setFlipped((prev) => !prev)} style={buttonStyle}>
-          Inverter Ampulheta
-        </button>
       </div>
 
-        {match && <PhaseStepper match={match} />}
+      {match && <PhaseStepper match={match} />}
 
       {hoveredZone && (
         <div
@@ -643,9 +1036,9 @@ export default function CelestialBoard3D({
             bottom: 24,
             left: '50%',
             transform: 'translateX(-50%)',
-            background: 'rgba(6, 14, 32, 0.9)',
-            border: '1px solid #00e5ff',
-            color: '#e6f2ff',
+            background: 'rgba(36, 28, 22, 0.92)',
+            border: `1px solid ${PALETTE.accentGold}`,
+            color: PALETTE.text,
             padding: '8px 18px',
             borderRadius: 20,
             fontSize: 14,
@@ -658,7 +1051,7 @@ export default function CelestialBoard3D({
       )}
 
       <Canvas
-        camera={{ position: [0, 7.2, 20], fov: 48 }}
+        camera={{ position: [0, 6.4, 18.5], fov: 48 }}
         dpr={[1, 2]}
         gl={{ antialias: true }}
         onCreated={({ scene, gl }) => {
@@ -667,21 +1060,22 @@ export default function CelestialBoard3D({
         }}
       >
         <BoardScene
-          flipped={flipped}
           match={match}
           handlers={handlers}
           dragHandIndex={dragHandIndex}
+          setDragHandIndex={setDragHandIndex}
           onHoverSlot={setHoveredZone}
           onHoverCard={(c) => onHoverCard?.(c)}
+          localFlights={localFlights}
+          onAckLocalFlight={onAckLocalFlight}
         />
-        {/* Câmera orbitando só o tabuleiro — sem pan para o vazio */}
         <OrbitControls
           ref={controlsRef}
           enableDamping
           dampingFactor={0.08}
           enabled={dragHandIndex == null}
           enablePan={false}
-          target={[0, 2.2, 0]}
+          target={[0, 1.9, 1.2]}
           minPolarAngle={0.55}
           maxPolarAngle={Math.PI / 2 - 0.04}
           minDistance={9}
