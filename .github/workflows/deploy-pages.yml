@@ -23,6 +23,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Texturas do tabuleiro (jpg) estão no Git LFS
+          lfs: true
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -33,6 +36,13 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      - name: Verify textures (not LFS pointers)
+        run: |
+          set -e
+          sz=$(wc -c < public/assets/landscape/grass.jpg)
+          echo "grass.jpg bytes=$sz"
+          test "$sz" -gt 10000
 
       - name: Build
         run: npm run build

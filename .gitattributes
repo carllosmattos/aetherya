@@ -135,6 +135,13 @@ Packages/packages-lock.json linguist-generated
 *.tiff                  lfs
 *.webp                  lfs
 
+# GitHub Pages: assets do cliente React precisam ser blob normal (não pointer LFS)
+react/public/**/*.jpg   -filter -diff -merge binary
+react/public/**/*.jpeg  -filter -diff -merge binary
+react/public/**/*.png   -filter -diff -merge binary
+react/public/**/*.webp  -filter -diff -merge binary
+react/src/assets/**     -filter -diff -merge binary
+
 # Compressed Archive
 *.7z                    lfs
 *.bz2                   lfs
