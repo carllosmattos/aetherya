@@ -33,12 +33,17 @@ export const AFFINITY_BONUS: Record<
   Eclipse: { atq: 150, def: 150, vel: 0, uninterruptible: true },
 }
 
+/** Prefixo do Vite (`/` no dev, `/aetherya/` no GitHub Pages). */
+const BASE = import.meta.env.BASE_URL
+
 export const DATA_PATHS = {
   /** Catálogo embutido (cópia de workspace) */
-  allCards: '/cards/all_cards.json',
-  cardSchema: '/cards/card_schema.json',
-  cardBack: '/assets/cards/verso.jpg?v=light-blue',
-  rulesSummary: '/rules/resumo_de_mesa.md',
+  allCards: `${BASE}cards/all_cards.json`,
+  cardSchema: `${BASE}cards/card_schema.json`,
+  cardBack: `${BASE}assets/cards/verso.jpg?v=light-blue`,
+  rulesSummary: `${BASE}rules/resumo_de_mesa.md`,
+  grass: `${BASE}assets/landscape/grass.jpg`,
+  clouds: `${BASE}assets/landscape/cloud-v2.jpg`,
   /** Origem canônica no disco (não servida pelo Vite) */
   workspaceRoot: 'C:\\workspace\\aetheria',
 } as const

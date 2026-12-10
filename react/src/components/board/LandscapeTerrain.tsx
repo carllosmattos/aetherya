@@ -2,7 +2,7 @@ import { useMemo, useRef, type MutableRefObject } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Sky, Stars, useTexture } from '@react-three/drei'
-import type { TemporalPhase } from '../../game/constants'
+import { DATA_PATHS, type TemporalPhase } from '../../game/constants'
 import type { FieldSegmentKind } from '../../game/temporalCalendar'
 
 type Atmosphere = {
@@ -213,7 +213,7 @@ function buildTerrainRing(
 }
 
 function useGrassTextures() {
-  const grassMap = useTexture('/assets/landscape/grass.jpg')
+  const grassMap = useTexture(DATA_PATHS.grass)
 
   return useMemo(() => {
     grassMap.wrapS = grassMap.wrapT = THREE.RepeatWrapping
@@ -251,7 +251,7 @@ type CloudSpec = {
 
 function CloudField({ opacityRef }: { opacityRef: MutableRefObject<number> }) {
   const group = useRef<THREE.Group>(null)
-  const cloudMap = useTexture('/assets/landscape/cloud-v2.jpg')
+  const cloudMap = useTexture(DATA_PATHS.clouds)
 
   // Anel no céu em volta do tabuleiro — visível em qualquer ângulo de câmera
   const clouds = useMemo<CloudSpec[]>(() => {
