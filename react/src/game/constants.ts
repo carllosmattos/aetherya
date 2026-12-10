@@ -15,14 +15,8 @@ export const RULES = {
   fatigueCoreLoss: 2,
 } as const
 
+/** Fase de regras/cartas. Eclipses solar e lunar contam como Eclipse. */
 export type TemporalPhase = 'Manhã' | 'Tarde' | 'Noite' | 'Eclipse'
-
-export function temporalPhaseFromGlobalTurn(globalTurn: number): TemporalPhase {
-  if (globalTurn <= 3) return 'Manhã'
-  if (globalTurn <= 6) return 'Tarde'
-  if (globalTurn <= 9) return 'Noite'
-  return 'Eclipse'
-}
 
 /** Energia de Resposta = ⌊marcador / 2⌋ */
 export function responseEnergyFromMarker(marker: number): number {

@@ -27,6 +27,14 @@ window/size/viewport_height=900
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/Tripo3d_Godot_Bridge/plugin.cfg")
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
+
+[tripo_bridge]
+
+last_cleanup="2026-12-03T23:16:27"
