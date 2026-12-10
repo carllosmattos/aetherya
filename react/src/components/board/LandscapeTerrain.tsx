@@ -1,9 +1,37 @@
-import { useMemo, useRef, type MutableRefObject } from 'react'
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
-import { Sky, Stars, useTexture } from '@react-three/drei'
+import { Sky, Stars } from '@react-three/drei'
 import { DATA_PATHS, type TemporalPhase } from '../../game/constants'
 import type { FieldSegmentKind } from '../../game/temporalCalendar'
+
+function useImageTexture(url: string) {
+  const [map, setMap] = useState<THREE.Texture | null>(null)
+  useEffect(() => {
+    let alive = true
+    const loader = new THREE.TextureLoader()
+    loader.load(
+      url,
+      (tex) => {
+        if (!alive) {
+          tex.dispose()
+          return
+        }
+        tex.colorSpace = THREE.SRGBColorSpace
+        tex.needsUpdate = true
+        setMap(tex)
+      },
+      undefined,
+      () => {
+        if (alive) setMap(null)
+      },
+    )
+    return () => {
+      alive = false
+    }
+  }, [url])
+  return map
+}
 
 type Atmosphere = {
   skyTop: string
@@ -213,14 +241,16 @@ function buildTerrainRing(
 }
 
 function useGrassTextures() {
-  const grassMap = useTexture(DATA_PATHS.grass)
+  const grassMap = useImageTexture(DATA_PATHS.grass)
 
   return useMemo(() => {
-    grassMap.wrapS = grassMap.wrapT = THREE.RepeatWrapping
-    grassMap.repeat.set(28, 28)
-    grassMap.anisotropy = 16
-    grassMap.colorSpace = THREE.SRGBColorSpace
-    grassMap.needsUpdate = true
+    if (grassMap) {
+      grassMap.wrapS = grassMap.wrapT = THREE.RepeatWrapping
+      grassMap.repeat.set(28, 28)
+      grassMap.anisotropy = 16
+      grassMap.colorSpace = THREE.SRGBColorSpace
+      grassMap.needsUpdate = true
+    }
 
     const bumpCanvas = document.createElement('canvas')
     bumpCanvas.width = 256
@@ -251,7 +281,7 @@ type CloudSpec = {
 
 function CloudField({ opacityRef }: { opacityRef: MutableRefObject<number> }) {
   const group = useRef<THREE.Group>(null)
-  const cloudMap = useTexture(DATA_PATHS.clouds)
+  const cloudMap = useImageTexture(DATA_PATHS.clouds)
 
   // Anel no céu em volta do tabuleiro — visível em qualquer ângulo de câmera
   const clouds = useMemo<CloudSpec[]>(() => {
@@ -273,6 +303,7 @@ function CloudField({ opacityRef }: { opacityRef: MutableRefObject<number> }) {
   }, [])
 
   const material = useMemo(() => {
+    if (!cloudMap) return null
     cloudMap.colorSpace = THREE.SRGBColorSpace
     cloudMap.needsUpdate = true
     // Preto = transparente (sem checkerboard); branco = nuvem
@@ -312,6 +343,7 @@ function CloudField({ opacityRef }: { opacityRef: MutableRefObject<number> }) {
   }, [cloudMap])
 
   useFrame((state) => {
+    if (!material) return
     const t = state.clock.elapsedTime
     const op = opacityRef.current
     material.uniforms.uOpacity.value = Math.max(0, Math.min(1, op))
@@ -330,6 +362,8 @@ function CloudField({ opacityRef }: { opacityRef: MutableRefObject<number> }) {
       child.lookAt(0, child.position.y * 0.35, 0)
     })
   })
+
+  if (!material) return null
 
   return (
     <group ref={group}>

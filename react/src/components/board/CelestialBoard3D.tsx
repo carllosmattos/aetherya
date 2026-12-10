@@ -770,9 +770,8 @@ function BoardScene({
         </>
       )}
 
-      <Suspense fallback={null}>
-        <LandscapeTerrain phase={phase} fieldVisual={fieldVisual} />
-      </Suspense>
+      {/* Landscape não suspende mais (texturas async) — luzes acima já iluminam o tabuleiro */}
+      <LandscapeTerrain phase={phase} fieldVisual={fieldVisual} />
 
       {/* Tabuleiro flutuando sobre o campo */}
       <group position={[0, 1.35, 0]}>
