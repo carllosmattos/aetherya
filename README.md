@@ -15,3 +15,5 @@ Jogo de cartas — pacote de design + protótipo de mecânicas.
 3. Detalhes: [`godot/README.md`](godot/README.md)
 
 Design package: [`unity_design/COMECE_AQUI.md`](unity_design/COMECE_AQUI.md)
+
+.
