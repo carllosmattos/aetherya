@@ -732,37 +732,50 @@ function BoardScene({
 
   return (
     <>
+      {/* Luzes sempre ativas (fora do Suspense do landscape) — evita tabuleiro preto */}
+      <ambientLight intensity={nightBoard ? 0.5 : 0.9} color={nightBoard ? '#203048' : '#eef6ff'} />
+      <hemisphereLight
+        args={[
+          nightBoard ? '#243a60' : '#8ec4f0',
+          nightBoard ? '#0c1810' : '#3d6b3a',
+          nightBoard ? 0.35 : 0.7,
+        ]}
+      />
+      <directionalLight
+        position={nightBoard ? [3, 12, -5] : [14, 24, 9]}
+        intensity={nightBoard ? 0.7 : 1.4}
+        color={nightBoard ? '#9ab0d0' : '#fff6e6'}
+      />
+      {nightBoard && (
+        <>
+          <spotLight
+            position={[0, 11, 0]}
+            angle={1.05}
+            penumbra={0.75}
+            intensity={95}
+            distance={55}
+            decay={1.1}
+            color={PALETTE.nightFill}
+            castShadow={false}
+          >
+            <object3D attach="target" position={[0, 1.7, 0]} />
+          </spotLight>
+          <pointLight
+            position={[0, 8, 0]}
+            intensity={14}
+            distance={40}
+            decay={1.2}
+            color={PALETTE.orbNight}
+          />
+        </>
+      )}
+
       <Suspense fallback={null}>
         <LandscapeTerrain phase={phase} fieldVisual={fieldVisual} />
       </Suspense>
 
       {/* Tabuleiro flutuando sobre o campo */}
       <group position={[0, 1.35, 0]}>
-        {/* Luz invisível de cima — só clareia cartas/tabuleiro à noite */}
-        {nightBoard && (
-          <>
-            <spotLight
-              position={[0, 11, 0]}
-              angle={1.05}
-              penumbra={0.75}
-              intensity={95}
-              distance={55}
-              decay={1.1}
-              color={PALETTE.nightFill}
-              castShadow={false}
-            >
-              <object3D attach="target" position={[0, 0.35, 0]} />
-            </spotLight>
-            <pointLight
-              position={[0, 8, 0]}
-              intensity={14}
-              distance={40}
-              decay={1.2}
-              color={PALETTE.orbNight}
-            />
-          </>
-        )}
-
         {/* Sombra / pedestal suave */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.55, 0]}>
           <circleGeometry args={[11, 48]} />
@@ -1053,10 +1066,11 @@ export default function CelestialBoard3D({
       <Canvas
         camera={{ position: [0, 6.4, 18.5], fov: 48 }}
         dpr={[1, 2]}
-        gl={{ antialias: true }}
+        style={{ width: '100%', height: '100%', display: 'block', background: '#6eb6ef' }}
+        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         onCreated={({ scene, gl }) => {
           scene.background = new THREE.Color('#6eb6ef')
-          gl.setClearColor('#6eb6ef')
+          gl.setClearColor('#6eb6ef', 1)
         }}
       >
         <BoardScene

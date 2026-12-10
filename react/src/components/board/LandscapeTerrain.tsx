@@ -364,7 +364,6 @@ export function LandscapeTerrain({ phase, fieldVisual }: Props) {
   const midGeo = useMemo(() => buildTerrainRing(50, 110, 40, 40), [])
   const farGeo = useMemo(() => buildTerrainRing(100, 190, 22, 22), [])
 
-  const ambientRef = useRef<THREE.AmbientLight>(null)
   const sunRef = useRef<THREE.DirectionalLight>(null)
   const fogRef = useRef<THREE.Fog>(null)
   const nearMat = useRef<THREE.MeshStandardMaterial>(null)
@@ -413,13 +412,9 @@ export function LandscapeTerrain({ phase, fieldVisual }: Props) {
       fogRef.current.near = c.fogNear
       fogRef.current.far = c.fogFar
     }
-    if (ambientRef.current) {
-      ambientRef.current.color.set(c.ambient)
-      ambientRef.current.intensity = c.ambientIntensity
-    }
     if (sunRef.current) {
       sunRef.current.color.set(c.sun)
-      sunRef.current.intensity = c.sunIntensity
+      sunRef.current.intensity = c.sunIntensity * 0.85
       sunRef.current.position.set(...c.sunPos)
     }
     nearMat.current?.color.set(c.grass)
@@ -452,12 +447,11 @@ export function LandscapeTerrain({ phase, fieldVisual }: Props) {
       {/* Névoa mais curta: horizonte some, céu perto permanece legível */}
       <fog ref={fogRef} attach="fog" args={[target.fog, target.fogNear, target.fogFar]} />
 
-      <ambientLight ref={ambientRef} intensity={target.ambientIntensity} color={target.ambient} />
-      <hemisphereLight args={[target.skyTop, target.grass, night ? 0.25 : 0.6]} />
+      {/* Luzes principais ficam no BoardScene (fora do Suspense). Aqui só reforço solar/céu. */}
       <directionalLight
         ref={sunRef}
         position={target.sunPos}
-        intensity={target.sunIntensity}
+        intensity={target.sunIntensity * 0.85}
         color={target.sun}
       />
       {night && <Stars radius={120} depth={60} count={2500} factor={3.4} fade speed={0.35} />}
